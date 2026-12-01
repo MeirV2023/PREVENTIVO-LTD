@@ -205,14 +205,19 @@
         }
       }
 
-      // Video 2 Subtle Horizontal Scroll-Parallax on Counterparty Track (desktop)
-      if (hTrack && counterpartiesSec && window.innerWidth > 900) {
-        const r = counterpartiesSec.getBoundingClientRect();
-        if (r.bottom > 0 && r.top < vh) {
-          const p = clamp((vh - r.top) / (vh + r.height), 0, 1);
-          const targetX = -p * 140;
-          hTrackOffset = lerp(hTrackOffset, targetX, 0.1);
-          hTrack.style.transform = `translate3d(${hTrackOffset.toFixed(1)}px, 0, 0)`;
+      // Video 2 Subtle Horizontal Scroll-Parallax on Counterparty Track (desktop only)
+      if (hTrack && counterpartiesSec) {
+        if (window.innerWidth > 900) {
+          const r = counterpartiesSec.getBoundingClientRect();
+          if (r.bottom > 0 && r.top < vh) {
+            const p = clamp((vh - r.top) / (vh + r.height), 0, 1);
+            const targetX = -p * 140;
+            hTrackOffset = lerp(hTrackOffset, targetX, 0.1);
+            hTrack.style.transform = `translate3d(${hTrackOffset.toFixed(1)}px, 0, 0)`;
+          }
+        } else if (hTrack.style.transform) {
+          hTrackOffset = 0;
+          hTrack.style.transform = "";
         }
       }
     }
