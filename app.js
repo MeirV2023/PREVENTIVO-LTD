@@ -824,11 +824,11 @@
       });
     }
 
-    // Quick email bar -> smooth jump & pre-fill full Mandate Form
+    // Quick email bar -> smooth jump, pre-fill & unmistakable highlight glow on Corporate Email
     const quickForm = document.getElementById("quickEmailForm");
     const quickInput = document.getElementById("quickEmailInput");
     const fullEmail = document.getElementById("emailAddress");
-    const fullName = document.getElementById("fullName");
+    const prefillPill = document.getElementById("emailPrefillPill");
 
     quickForm?.addEventListener("submit", (e) => {
       e.preventDefault();
@@ -836,9 +836,29 @@
         quickInput?.reportValidity();
         return;
       }
-      if (fullEmail) fullEmail.value = quickInput.value.trim();
-      document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
-      setTimeout(() => fullName?.focus(), 600);
+      if (fullEmail) {
+        fullEmail.value = quickInput.value.trim();
+        fullEmail.classList.remove("is-prefilled-glow");
+        fullEmail.classList.add("is-prefilled");
+      }
+      if (prefillPill) prefillPill.hidden = false;
+
+      document.getElementById("contact")?.scrollIntoView({ behavior: "smooth", block: "start" });
+
+      setTimeout(() => {
+        if (fullEmail) {
+          fullEmail.focus({ preventScroll: true });
+          void fullEmail.offsetWidth;
+          fullEmail.classList.add("is-prefilled-glow");
+        }
+      }, 520);
+    });
+
+    fullEmail?.addEventListener("input", () => {
+      if (!fullEmail.value.trim()) {
+        fullEmail.classList.remove("is-prefilled", "is-prefilled-glow");
+        if (prefillPill) prefillPill.hidden = true;
+      }
     });
 
     // Full Institutional Mandate Form

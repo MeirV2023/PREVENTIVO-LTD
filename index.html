@@ -129,7 +129,7 @@
         <div class="hero__fog"></div>
       </div>
 
-      <!-- Subtle floating status eyebrow -->
+      <!-- Subtle floating status eyebrow (desktop) + Donor-style quick menu (mobile) -->
       <div class="container hero__top-meta">
         <div class="eyebrow-badge reveal-fade">
           <span class="eyebrow-badge__dot"></span>
@@ -140,6 +140,14 @@
           <span class="sep">/</span>
           <span>NON-BANK FINANCING ARRANGER</span>
         </div>
+
+        <nav class="hero__mobile-quicknav" aria-label="Quick navigation">
+          <a href="#pillars">About Us</a>
+          <span class="qn-dot" aria-hidden="true">/</span>
+          <a href="#ecosystem">What We Do</a>
+          <span class="qn-dot" aria-hidden="true">/</span>
+          <a href="#contact">Contact Us</a>
+        </nav>
       </div>
 
       <!-- Multi-plane 3D Hero Stage: Headline woven through transparent suspension bridge -->
@@ -233,7 +241,7 @@
           </a>
         </div>
 
-        <!-- Right Staggered Monochrome Editorial Cards -->
+        <!-- Right Staggered Modern Full-Bleed Architectural Cards -->
         <div class="hero__editorial-pair">
           <a href="#jurisdiction" class="editorial-card editorial-card--primary" data-parallax="-0.12" data-mouse-depth="10">
             <div class="editorial-card__media">
@@ -244,13 +252,16 @@
                 height="896"
                 loading="eager"
               />
-            </div>
-            <div class="editorial-card__meta">
-              <div>
-                <strong>Nicosia Hub</strong>
-                <span>Cyprus · EU Jurisdiction</span>
+              <span class="editorial-card__chip">HQ · CY</span>
+              <div class="editorial-card__overlay">
+                <div class="editorial-card__meta">
+                  <div>
+                    <strong>Nicosia Hub</strong>
+                    <span>Cyprus · EU Jurisdiction</span>
+                  </div>
+                  <span class="editorial-card__arrow" aria-hidden="true">↗</span>
+                </div>
               </div>
-              <span class="editorial-card__arrow" aria-hidden="true">↗</span>
             </div>
           </a>
 
@@ -263,13 +274,16 @@
                 height="1200"
                 loading="eager"
               />
-            </div>
-            <div class="editorial-card__meta">
-              <div>
-                <strong>Cross-Border Desk</strong>
-                <span>EEA · UK · International</span>
+              <span class="editorial-card__chip">EEA · UK</span>
+              <div class="editorial-card__overlay">
+                <div class="editorial-card__meta">
+                  <div>
+                    <strong>Cross-Border Desk</strong>
+                    <span>EEA · UK · International</span>
+                  </div>
+                  <span class="editorial-card__arrow" aria-hidden="true">↗</span>
+                </div>
               </div>
-              <span class="editorial-card__arrow" aria-hidden="true">↗</span>
             </div>
           </a>
         </div>
@@ -388,9 +402,12 @@
       <div class="container currency-stage__grid">
         <!-- Left Copy Column (Video 3 Editorial Balance) -->
         <div class="currency-stage__copy">
-          <div class="dark-eyebrow reveal-up">
-            <span class="dark-eyebrow__pulse"></span>
-            <span>Regulated Banking Settlement Rails</span>
+          <div class="obsidian-kicker reveal-up">
+            <span class="obsidian-kicker__bar" aria-hidden="true"></span>
+            <span class="obsidian-kicker__primary">Settlement Infrastructure</span>
+            <span class="obsidian-kicker__sep" aria-hidden="true">/</span>
+            <span class="obsidian-kicker__secondary">Regulated Banking Rails</span>
+            <span class="obsidian-kicker__rule" aria-hidden="true"></span>
           </div>
 
           <h2 class="currency-stage__headline reveal-up">
@@ -906,54 +923,78 @@
           </div>
         </div>
 
-        <!-- 4 Explicit Non-Bank Regulatory Perimeter Pillars -->
-        <div class="perimeter-block" id="compliance">
-          <div class="perimeter-block__head">
-            <div>
-              <span class="section-tag">05 / Regulatory Perimeter</span>
-              <h2 class="perimeter-block__title">Clear Non-Bank Positioning &amp; Governance</h2>
-            </div>
-            <p class="perimeter-block__sub">
-              PREVENTIVO LTD operates strictly as an independent non-bank financing arranger in accordance with applicable Cyprus and EU legal standards.
+        <!-- Bespoke Swiss Editorial Governance Ledger (Non-Bank Perimeter) -->
+        <div class="perimeter-ledger reveal-up" id="compliance">
+          <div class="perimeter-ledger__aside">
+            <span class="perimeter-ledger__kicker">Governance &amp; Legal Status</span>
+            <h2 class="perimeter-ledger__title">
+              Clear Non-Bank<br />
+              <em>Positioning.</em>
+            </h2>
+            <p class="perimeter-ledger__intro">
+              PREVENTIVO LTD operates strictly as an independent non-bank financing arranger in accordance with applicable Cyprus and European Union legal frameworks. All liquidity moves directly between regulated lenders and corporate borrowers.
             </p>
+
+            <div class="perimeter-docs">
+              <button type="button" class="perimeter-doc-link" data-open-modal="modalRegulatory">
+                <span>Regulatory Disclaimer</span>
+                <span class="perimeter-doc-link__arrow" aria-hidden="true">↗</span>
+              </button>
+              <button type="button" class="perimeter-doc-link" data-open-modal="modalCompliance">
+                <span>Compliance &amp; Due Diligence</span>
+                <span class="perimeter-doc-link__arrow" aria-hidden="true">↗</span>
+              </button>
+              <button type="button" class="perimeter-doc-link" data-open-modal="modalNoOffer">
+                <span>No Offer / No Advice Notice</span>
+                <span class="perimeter-doc-link__arrow" aria-hidden="true">↗</span>
+              </button>
+            </div>
           </div>
 
-          <div class="perimeter-grid">
-            <article class="perimeter-card reveal-up">
-              <span class="perimeter-card__code">01 / NO DEPOSITS</span>
-              <h3>No Public Deposits</h3>
-              <p>Does not accept deposits, repayable funds, or client balances from the public under any structure.</p>
+          <div class="perimeter-rows">
+            <article class="perimeter-row">
+              <span class="perimeter-row__roman">I.</span>
+              <div class="perimeter-row__body">
+                <div class="perimeter-row__top">
+                  <h3>No Public Deposits</h3>
+                  <span class="perimeter-row__status">Strictly Excluded</span>
+                </div>
+                <p>Does not accept deposits, repayable funds, or client account balances from the public under any transaction structure.</p>
+              </div>
             </article>
 
-            <article class="perimeter-card reveal-up" style="--stagger: 70ms">
-              <span class="perimeter-card__code">02 / NON-BANK</span>
-              <h3>Independent Arranger</h3>
-              <p>Does not operate as a bank or licensed credit institution; funds move solely via regulated banking channels.</p>
+            <article class="perimeter-row">
+              <span class="perimeter-row__roman">II.</span>
+              <div class="perimeter-row__body">
+                <div class="perimeter-row__top">
+                  <h3>Independent Non-Bank Arranger</h3>
+                  <span class="perimeter-row__status">Direct Bank Rails</span>
+                </div>
+                <p>Does not operate as a bank or licensed credit institution; transaction funds transfer solely via regulated banking infrastructure.</p>
+              </div>
             </article>
 
-            <article class="perimeter-card reveal-up" style="--stagger: 140ms">
-              <span class="perimeter-card__code">03 / NO FUNDS</span>
-              <h3>No Fund Management</h3>
-              <p>Does not manage investment funds, alternative investment schemes, or collective capital pools.</p>
+            <article class="perimeter-row">
+              <span class="perimeter-row__roman">III.</span>
+              <div class="perimeter-row__body">
+                <div class="perimeter-row__top">
+                  <h3>No Fund Management</h3>
+                  <span class="perimeter-row__status">Non-Custodial</span>
+                </div>
+                <p>Does not manage investment funds, alternative investment vehicles (AIFs), or collective capital pools of any kind.</p>
+              </div>
             </article>
 
-            <article class="perimeter-card reveal-up" style="--stagger: 210ms">
-              <span class="perimeter-card__code">04 / NO RETAIL</span>
-              <h3>No Portfolio Management</h3>
-              <p>Does not provide discretionary portfolio management, custody, or retail consumer credit advisory.</p>
+            <article class="perimeter-row">
+              <span class="perimeter-row__roman">IV.</span>
+              <div class="perimeter-row__body">
+                <div class="perimeter-row__top">
+                  <h3>No Portfolio Management</h3>
+                  <span class="perimeter-row__status">B2B Only</span>
+                </div>
+                <p>Does not provide discretionary portfolio management, asset custody, or retail consumer credit advisory.</p>
+              </div>
             </article>
-          </div>
-
-          <div class="perimeter-links">
-            <button type="button" class="legal-pill" data-open-modal="modalRegulatory">
-              Read Regulatory Disclaimer ↗
-            </button>
-            <button type="button" class="legal-pill" data-open-modal="modalCompliance">
-              Read Compliance &amp; Due Diligence ↗
-            </button>
-            <button type="button" class="legal-pill" data-open-modal="modalNoOffer">
-              No Offer / No Advice Notice ↗
-            </button>
           </div>
         </div>
       </div>
@@ -1074,10 +1115,10 @@
           </div>
           <div class="cta-banner__visual" aria-hidden="true">
             <img
-              src="assets/glass-chain.webp"
+              src="assets/glass-prism.webp"
               alt=""
-              class="cta-banner__chain"
-              data-parallax="0.09"
+              class="cta-banner__prism"
+              data-parallax="0.08"
               width="1376"
               height="768"
               loading="lazy"
@@ -1144,8 +1185,11 @@
                   <label for="fullName">Full Name *</label>
                   <input type="text" id="fullName" name="fullName" placeholder="Elena Papadopoulos" autocomplete="name" required />
                 </div>
-                <div class="form-field">
-                  <label for="emailAddress">Corporate Email *</label>
+                <div class="form-field" id="emailAddressField">
+                  <div class="form-label-row">
+                    <label for="emailAddress">Corporate Email *</label>
+                    <span class="prefill-pill" id="emailPrefillPill" hidden>Pre-filled ✓</span>
+                  </div>
                   <input type="email" id="emailAddress" name="emailAddress" placeholder="name@company.com" autocomplete="email" required />
                 </div>
               </div>
