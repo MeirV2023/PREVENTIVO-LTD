@@ -137,10 +137,10 @@
 
     if (header) {
       header.classList.toggle("is-scrolled", scrollY > 24);
-      const headerMid = 44;
+      const headerEdge = header.offsetHeight || 72;
       const onDark = darkSections.some((sec) => {
         const r = sec.getBoundingClientRect();
-        return r.top <= headerMid && r.bottom >= headerMid;
+        return r.top <= headerEdge && r.bottom >= 24;
       });
       header.classList.toggle("is-dark", onDark);
     }

@@ -1,5 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="favFold" x1="16" y1="8" x2="26" y2="52" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FF4738"/>
+      <stop offset="68%" stop-color="#F22938"/>
+      <stop offset="100%" stop-color="#C91628"/>
+    </linearGradient>
+  </defs>
   <rect width="64" height="64" rx="16" fill="#0B0E14"/>
-  <path d="M18 46V18H35.5C42.4 18 47 22.1 47 28.4C47 34.7 42.4 38.8 35.5 38.8H26.4V46H18ZM26.4 31.8H34.6C37.4 31.8 39.1 30.4 39.1 28.4C39.1 26.4 37.4 25 34.6 25H26.4V31.8Z" fill="#FFFFFF"/>
-  <circle cx="44" cy="43" r="5" fill="#FF4232"/>
+  <g transform="translate(16.5, 6) scale(1.28)">
+    <path d="M 3.50 29.00 L 3.50 11.00 A 9.50 9.50 0 1 1 18.36 18.84 Z" fill="url(#favFold)"/>
+    <path d="M 16.67 20.00 L 18.36 21.16 A 9.50 9.50 0 1 1 3.50 29.00 Z" fill="#FFFFFF"/>
+  </g>
 </svg>
