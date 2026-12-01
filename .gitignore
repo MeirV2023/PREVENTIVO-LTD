@@ -1,0 +1,14 @@
+# Local design reference videos (do not deploy to production)
+video_temlates/
+
+# OS & Editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# Environment & logs
+.env
+.env.local
+*.log
