@@ -316,6 +316,18 @@ a {
   border-color: transparent;
 }
 
+.site-header.is-dark .btn--pdf-pill {
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.16);
+}
+
+.site-header.is-dark .btn--pdf-pill:hover {
+  background: rgba(34, 229, 132, 0.16);
+  border-color: rgba(34, 229, 132, 0.5);
+  color: var(--emerald-bright);
+}
+
 .site-header.is-dark .mobile-menu-btn {
   background: rgba(255, 255, 255, 0.1);
   border-color: rgba(255, 255, 255, 0.16);
@@ -351,6 +363,109 @@ a {
 .btn--header:hover {
   background: var(--vermilion);
   box-shadow: 0 12px 28px rgba(255, 66, 50, 0.28);
+}
+
+.btn--pdf-pill {
+  background: rgba(255, 255, 255, 0.86);
+  color: var(--ink);
+  border-color: var(--line-strong);
+  padding: 10px 16px;
+  font-size: 0.83rem;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.btn--pdf-pill:hover {
+  border-color: var(--vermilion);
+  color: var(--vermilion);
+  box-shadow: 0 10px 24px rgba(14, 17, 22, 0.08);
+}
+
+.btn--cobalt-soft {
+  background: var(--cobalt-soft);
+  color: var(--cobalt-deep);
+  border-color: rgba(59, 107, 255, 0.22);
+  padding: 12px 22px;
+}
+
+.btn--cobalt-soft:hover {
+  background: var(--cobalt);
+  color: #ffffff;
+  border-color: var(--cobalt);
+  box-shadow: 0 12px 28px rgba(59, 107, 255, 0.28);
+  transform: translateY(-2px);
+}
+
+.icon-pdf {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+  transition: transform 0.3s var(--ease-expo);
+}
+
+.btn:hover .icon-pdf {
+  transform: translateY(2px);
+}
+
+/* Hero PDF Brochure Pill */
+.hero__pdf-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  width: fit-content;
+  padding: 8px 14px 8px 8px;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 1px solid var(--line-strong);
+  box-shadow: 0 10px 26px rgba(14, 17, 22, 0.06);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--ink);
+  transition: transform 0.35s var(--ease-expo), border-color 0.25s ease, box-shadow 0.3s ease;
+}
+
+.hero__pdf-link:hover {
+  transform: translateY(-2px);
+  border-color: var(--vermilion);
+  box-shadow: 0 14px 32px rgba(255, 66, 50, 0.14);
+}
+
+.hero__pdf-badge {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: var(--vermilion);
+  color: #ffffff;
+}
+
+.hero__pdf-icon {
+  color: var(--vermilion);
+  font-weight: 700;
+  transition: transform 0.28s var(--ease-expo);
+}
+
+.hero__pdf-link:hover .hero__pdf-icon {
+  transform: translateY(2px);
+}
+
+.capabilities-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.contact-detail--brochure {
+  background: linear-gradient(135deg, #f6f8ff 0%, #ffffff 100%);
+  border-color: rgba(59, 107, 255, 0.18);
+}
+
+.footer-pdf-link {
+  font-weight: 600;
+  color: var(--cobalt) !important;
 }
 
 .btn--obsidian {
@@ -2688,6 +2803,19 @@ a {
   border-color: var(--ink);
 }
 
+.copy-btn.copy-btn--cobalt {
+  background: var(--cobalt);
+  color: #ffffff;
+  border-color: var(--cobalt);
+  white-space: nowrap;
+}
+
+.copy-btn.copy-btn--cobalt:hover {
+  background: var(--cobalt-deep);
+  color: #ffffff;
+  border-color: var(--cobalt-deep);
+}
+
 .contact-form-card {
   background: #ffffff;
   border: 1px solid var(--line-light);
@@ -3012,6 +3140,10 @@ a {
    RESPONSIVE BREAKPOINTS
    ========================================================================== */
 @media (max-width: 1120px) {
+  .btn--pdf-pill {
+    display: none;
+  }
+
   .hero__bento {
     grid-template-columns: 1fr 1.15fr;
     margin-top: -36px;
