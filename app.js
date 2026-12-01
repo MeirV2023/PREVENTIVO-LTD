@@ -893,6 +893,107 @@
       tmpLink.click();
     });
 
+    // Branded Glass Custom Select (Mandate Focus)
+    const selectRoot = document.getElementById("mandateSelect");
+    const selectTrigger = document.getElementById("mandateTrigger");
+    const selectValueText = document.getElementById("mandateTriggerText");
+    const selectMenu = document.getElementById("mandateListbox");
+    const selectHiddenInput = document.getElementById("mandateType");
+    const selectOptions = selectMenu ? Array.from(selectMenu.querySelectorAll(".custom-select__option")) : [];
+
+    if (selectRoot && selectTrigger && selectMenu && selectHiddenInput && selectOptions.length) {
+      let focusedIdx = 0;
+
+      const setFocused = (idx) => {
+        focusedIdx = (idx + selectOptions.length) % selectOptions.length;
+        selectOptions.forEach((opt, i) => opt.classList.toggle("is-focused", i === focusedIdx));
+        selectTrigger.setAttribute("aria-activedescendant", selectOptions[focusedIdx].id);
+      };
+
+      const openSelect = () => {
+        if (selectRoot.classList.contains("is-open")) return;
+        selectMenu.hidden = false;
+        selectTrigger.setAttribute("aria-expanded", "true");
+        const activeIdx = Math.max(0, selectOptions.findIndex((o) => o.classList.contains("is-selected")));
+        setFocused(activeIdx);
+        requestAnimationFrame(() => selectRoot.classList.add("is-open"));
+      };
+
+      const closeSelect = (returnFocus = false) => {
+        if (!selectRoot.classList.contains("is-open") && selectMenu.hidden) return;
+        selectRoot.classList.remove("is-open");
+        selectTrigger.setAttribute("aria-expanded", "false");
+        selectTrigger.removeAttribute("aria-activedescendant");
+        setTimeout(() => {
+          if (!selectRoot.classList.contains("is-open")) {
+            selectMenu.hidden = true;
+          }
+        }, 220);
+        if (returnFocus) selectTrigger.focus();
+      };
+
+      const chooseOption = (opt) => {
+        const val = opt.dataset.value || "";
+        selectHiddenInput.value = val;
+        if (selectValueText) selectValueText.textContent = val;
+        selectOptions.forEach((o) => {
+          const sel = o === opt;
+          o.classList.toggle("is-selected", sel);
+          o.setAttribute("aria-selected", String(sel));
+        });
+        closeSelect(true);
+      };
+
+      selectTrigger.addEventListener("click", (e) => {
+        e.stopPropagation();
+        if (selectRoot.classList.contains("is-open")) {
+          closeSelect(false);
+        } else {
+          openSelect();
+        }
+      });
+
+      selectTrigger.addEventListener("keydown", (e) => {
+        const isOpen = selectRoot.classList.contains("is-open");
+        if (e.key === "ArrowDown") {
+          e.preventDefault();
+          if (!isOpen) openSelect();
+          else setFocused(focusedIdx + 1);
+        } else if (e.key === "ArrowUp") {
+          e.preventDefault();
+          if (!isOpen) openSelect();
+          else setFocused(focusedIdx - 1);
+        } else if (e.key === "Home" && isOpen) {
+          e.preventDefault();
+          setFocused(0);
+        } else if (e.key === "End" && isOpen) {
+          e.preventDefault();
+          setFocused(selectOptions.length - 1);
+        } else if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          if (!isOpen) openSelect();
+          else chooseOption(selectOptions[focusedIdx]);
+        } else if (e.key === "Escape" && isOpen) {
+          e.preventDefault();
+          closeSelect(true);
+        } else if (e.key === "Tab" && isOpen) {
+          closeSelect(false);
+        }
+      });
+
+      selectOptions.forEach((opt, idx) => {
+        opt.addEventListener("pointerenter", () => setFocused(idx));
+        opt.addEventListener("click", (e) => {
+          e.stopPropagation();
+          chooseOption(opt);
+        });
+      });
+
+      document.addEventListener("click", (e) => {
+        if (!selectRoot.contains(e.target)) closeSelect(false);
+      });
+    }
+
     // Native <dialog> legal modals with backdrop dismissal
     document.querySelectorAll("[data-open-modal]").forEach((trigger) => {
       trigger.addEventListener("click", () => {

@@ -1155,15 +1155,124 @@
                   <label for="companyName">Company / Entity *</label>
                   <input type="text" id="companyName" name="companyName" placeholder="Registered Entity Name" autocomplete="organization" required />
                 </div>
-                <div class="form-field">
-                  <label for="mandateType">Mandate Focus</label>
-                  <select id="mandateType" name="mandateType">
-                    <option value="Corporate Liquidity Structuring">Corporate Liquidity Structuring</option>
-                    <option value="Cross-Border Lender Matching">Cross-Border Lender Matching</option>
-                    <option value="Holding / SPV Financing">Holding / SPV Financing</option>
-                    <option value="Digital Treasury &amp; Innovation">Digital Treasury &amp; Innovation</option>
-                    <option value="General Institutional Inquiry">General Institutional Inquiry</option>
-                  </select>
+                <div class="form-field form-field--select">
+                  <label id="mandateFocusLabel" for="mandateTrigger">Mandate Focus</label>
+                  <input type="hidden" id="mandateType" name="mandateType" value="Corporate Liquidity Structuring" />
+                  <div class="custom-select" id="mandateSelect">
+                    <button
+                      type="button"
+                      class="custom-select__trigger"
+                      id="mandateTrigger"
+                      role="combobox"
+                      aria-haspopup="listbox"
+                      aria-expanded="false"
+                      aria-controls="mandateListbox"
+                      aria-labelledby="mandateFocusLabel mandateTriggerText"
+                    >
+                      <span class="custom-select__value" id="mandateTriggerText">Corporate Liquidity Structuring</span>
+                      <svg class="custom-select__chevron" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                        <path d="M4 6L8 10L12 6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+                      </svg>
+                    </button>
+
+                    <div
+                      class="custom-select__menu"
+                      id="mandateListbox"
+                      role="listbox"
+                      aria-labelledby="mandateFocusLabel"
+                      hidden
+                    >
+                      <button
+                        type="button"
+                        class="custom-select__option is-selected"
+                        id="mandateOpt0"
+                        role="option"
+                        aria-selected="true"
+                        data-value="Corporate Liquidity Structuring"
+                      >
+                        <span class="custom-select__opt-idx">01</span>
+                        <span class="custom-select__opt-copy">
+                          <strong>Corporate Liquidity Structuring</strong>
+                          <small>Short- to medium-term flexible facilities</small>
+                        </span>
+                        <svg class="custom-select__check" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                          <path d="M3.5 8.5L6.5 11.5L12.5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                      </button>
+
+                      <button
+                        type="button"
+                        class="custom-select__option"
+                        id="mandateOpt1"
+                        role="option"
+                        aria-selected="false"
+                        data-value="Cross-Border Lender Matching"
+                      >
+                        <span class="custom-select__opt-idx">02</span>
+                        <span class="custom-select__opt-copy">
+                          <strong>Cross-Border Lender Matching</strong>
+                          <small>Vetted European &amp; international credit partners</small>
+                        </span>
+                        <svg class="custom-select__check" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                          <path d="M3.5 8.5L6.5 11.5L12.5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                      </button>
+
+                      <button
+                        type="button"
+                        class="custom-select__option"
+                        id="mandateOpt2"
+                        role="option"
+                        aria-selected="false"
+                        data-value="Holding / SPV Financing"
+                      >
+                        <span class="custom-select__opt-idx">03</span>
+                        <span class="custom-select__opt-copy">
+                          <strong>Holding / SPV Financing</strong>
+                          <small>Multi-jurisdictional &amp; project vehicles</small>
+                        </span>
+                        <svg class="custom-select__check" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                          <path d="M3.5 8.5L6.5 11.5L12.5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                      </button>
+
+                      <button
+                        type="button"
+                        class="custom-select__option"
+                        id="mandateOpt3"
+                        role="option"
+                        aria-selected="false"
+                        data-value="Digital Treasury & Innovation"
+                      >
+                        <span class="custom-select__opt-idx">04</span>
+                        <span class="custom-select__opt-copy">
+                          <strong>Digital Treasury &amp; Innovation</strong>
+                          <small>Compliant modern corporate &amp; asset rails</small>
+                        </span>
+                        <svg class="custom-select__check" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                          <path d="M3.5 8.5L6.5 11.5L12.5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                      </button>
+
+                      <button
+                        type="button"
+                        class="custom-select__option"
+                        id="mandateOpt4"
+                        role="option"
+                        aria-selected="false"
+                        data-value="General Institutional Inquiry"
+                      >
+                        <span class="custom-select__opt-idx">05</span>
+                        <span class="custom-select__opt-copy">
+                          <strong>General Institutional Inquiry</strong>
+                          <small>Confidential B2B structuring consultation</small>
+                        </span>
+                        <svg class="custom-select__check" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                          <path d="M3.5 8.5L6.5 11.5L12.5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                      </button>
+                    </div>
+                  </div>
                 </div>
               </div>
 
