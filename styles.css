@@ -93,9 +93,11 @@ body {
   line-height: 1.55;
 }
 
-html.is-modal-open,
-body.is-modal-open {
-  overflow: hidden;
+@media (min-width: 769px) {
+  html.is-modal-open,
+  body.is-modal-open {
+    overflow: hidden;
+  }
 }
 
 main,
@@ -3339,16 +3341,68 @@ a {
 }
 
 .form-feedback {
-  padding: 16px 18px;
-  border-radius: 14px;
-  font-size: 0.88rem;
-  line-height: 1.55;
+  padding: 18px 20px;
+  border-radius: 16px;
+  font-size: 0.92rem;
+  line-height: 1.58;
+  animation: feedbackReveal 0.35s var(--ease-expo);
+}
+
+@keyframes feedbackReveal {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .form-feedback.is-success {
-  background: rgba(34, 229, 132, 0.11);
-  border: 1px solid rgba(16, 165, 91, 0.28);
-  color: #0b512e;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  background: #effcf5;
+  border: 1.5px solid rgba(16, 165, 91, 0.42);
+  color: #0b0e14;
+}
+
+.form-feedback__icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #10a55b;
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.form-feedback__icon svg {
+  width: 15px;
+  height: 15px;
+  display: block;
+}
+
+.form-feedback__content {
+  min-width: 0;
+}
+
+.form-feedback__title {
+  display: block;
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: #073d22;
+  margin-bottom: 4px;
+}
+
+.form-feedback__text {
+  margin: 0;
+  font-size: 0.88rem;
+  color: #151922;
 }
 
 .form-feedback.is-error {
@@ -3448,50 +3502,57 @@ a {
 }
 
 /* ==========================================================================
-   NATIVE <dialog> LEGAL MODALS (SWISS EDITORIAL DESKTOP + MOBILE BOTTOM SHEET)
+   ACCESSIBLE LEGAL MODALS (SWISS EDITORIAL DESKTOP + ZERO-JERK MOBILE SHEET)
    ========================================================================== */
-.legal-dialog {
-  border: 0;
-  padding: 0;
-  background: transparent;
-  max-width: min(680px, calc(100vw - 32px));
-  width: 100%;
-  margin: auto;
-  overflow: visible;
-  opacity: 0;
-  transition: opacity 0.28s var(--ease-expo);
+.legal-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
 }
 
-.legal-dialog[open].is-visible {
-  opacity: 1;
+.legal-modal[hidden] {
+  display: none;
 }
 
-.legal-dialog::backdrop {
+.legal-modal__backdrop {
+  position: fixed;
+  inset: -80px 0;
   background: rgba(8, 11, 16, 0.62);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   opacity: 0;
   transition: opacity 0.28s ease;
+  touch-action: none;
 }
 
-.legal-dialog[open].is-visible::backdrop {
+.legal-modal.is-open .legal-modal__backdrop {
   opacity: 1;
 }
 
 .legal-dialog__box {
   position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 680px;
   background: #ffffff;
   border-radius: 24px;
   padding: clamp(26px, 4vw, 40px);
   box-shadow: 0 36px 96px rgba(8, 11, 16, 0.36);
   border: 1px solid rgba(11, 14, 20, 0.14);
   border-top: 4px solid #0b0e14;
-  transform: translateY(18px) scale(0.98);
-  transition: transform 0.34s var(--ease-expo);
+  opacity: 0;
+  transform: translate3d(0, 18px, 0) scale(0.985);
+  transition: opacity 0.26s ease, transform 0.34s cubic-bezier(0.32, 0.72, 0, 1);
+  outline: none;
 }
 
-.legal-dialog[open].is-visible .legal-dialog__box {
-  transform: translateY(0) scale(1);
+.legal-modal.is-open .legal-dialog__box {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
 }
 
 .legal-dialog__handle {
@@ -3559,6 +3620,7 @@ a {
   max-height: 58vh;
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
   font-size: 0.96rem;
   line-height: 1.72;
   color: #0b0e14;
@@ -3635,50 +3697,55 @@ a {
   text-underline-offset: 3px;
 }
 
-/* Mobile Bottom Sheet Modal ("шторкой снизу вверх") */
+/* Mobile Bottom Sheet Modal ("шторкой снизу вверх" — zero jump, full safe-area bleed) */
 @media (max-width: 768px) {
-  .legal-dialog {
-    position: fixed;
-    inset: 0;
-    width: 100%;
-    max-width: 100%;
-    height: 100%;
-    max-height: 100dvh;
-    margin: 0;
+  .legal-modal {
+    display: block;
     padding: 0;
-    overflow: hidden;
   }
 
-  .legal-dialog[open] {
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-end;
-    align-items: stretch;
-  }
-
-  .legal-dialog::backdrop {
-    background: rgba(8, 11, 16, 0.62);
+  .legal-modal__backdrop {
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
   }
 
   .legal-dialog__box {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
     width: 100%;
-    max-height: 86dvh;
+    max-width: 100%;
+    max-height: 82vh;
+    max-height: 82svh;
     display: flex;
     flex-direction: column;
     border-radius: 26px 26px 0 0;
     border: 0;
     border-top: 3px solid var(--vermilion);
-    padding: 10px 20px calc(22px + env(safe-area-inset-bottom, 0px));
-    box-shadow: 0 -22px 60px rgba(8, 11, 16, 0.34);
-    transform: translateY(100%);
-    transition: transform 0.36s var(--ease-expo);
+    padding: 10px 20px calc(24px + env(safe-area-inset-bottom, 0px));
+    box-shadow: 0 -20px 56px rgba(8, 11, 16, 0.32);
+    opacity: 1;
+    transform: translate3d(0, 100%, 0);
+    transition: transform 0.36s cubic-bezier(0.32, 0.72, 0, 1);
     will-change: transform;
   }
 
-  .legal-dialog[open].is-visible .legal-dialog__box {
-    transform: translateY(0);
+  /* Solid white bleed apron prevents any 1px gap above iOS floating toolbars */
+  .legal-dialog__box::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    height: 140px;
+    background: #ffffff;
+    pointer-events: none;
+  }
+
+  .legal-modal.is-open .legal-dialog__box {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
   }
 
   .legal-dialog__handle {
@@ -3708,7 +3775,7 @@ a {
     min-height: 0;
     font-size: 0.95rem;
     line-height: 1.68;
-    overscroll-behavior: contain;
+    touch-action: pan-y;
   }
 
   .legal-dialog__foot {

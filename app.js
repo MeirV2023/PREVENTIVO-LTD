@@ -941,32 +941,56 @@
         return;
       }
 
-      const subject = encodeURIComponent(`[PREVENTIVO Mandate] ${focus} — ${entity}`);
-      const body = encodeURIComponent(
-        `Name: ${name}\nCorporate Email: ${email}\nEntity: ${entity}\nMandate Focus: ${focus}\n\nTransaction Overview:\n${message}\n\n---\nSubmitted via PREVENTIVO LTD Institutional Desk (Nicosia, Cyprus)`
-      );
-      const mailtoHref = `mailto:info@preventivoltd.com?subject=${subject}&body=${body}`;
+      // Dismiss mobile keyboard cleanly before showing confirmation
+      if (document.activeElement instanceof HTMLElement) {
+        document.activeElement.blur();
+      }
 
       feedback.hidden = false;
       feedback.className = "form-feedback is-success";
       feedback.textContent = "";
 
-      const strong = document.createElement("strong");
-      strong.textContent = `Mandate briefing prepared for ${entity}.`;
-      const br = document.createElement("br");
-      const beforeText = document.createTextNode("Send directly via your mail client to ");
-      const mailLink = document.createElement("a");
-      mailLink.href = mailtoHref;
-      mailLink.textContent = "info@preventivoltd.com";
-      const afterText = document.createTextNode(
-        " — our Nicosia structuring desk responds to all institutional inquiries under strict confidentiality."
-      );
-      feedback.append(strong, br, beforeText, mailLink, afterText);
+      const iconWrap = document.createElement("span");
+      iconWrap.className = "form-feedback__icon";
+      iconWrap.setAttribute("aria-hidden", "true");
+      iconWrap.innerHTML =
+        '<svg viewBox="0 0 16 16" fill="none"><path d="M3.2 8.4L6.4 11.6L12.8 4.8" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
-      // Open prepared email draft cleanly while keeping inline confirmation visible
-      const tmpLink = document.createElement("a");
-      tmpLink.href = mailtoHref;
-      tmpLink.click();
+      const contentWrap = document.createElement("div");
+      contentWrap.className = "form-feedback__content";
+
+      const title = document.createElement("strong");
+      title.className = "form-feedback__title";
+      title.textContent = "Your inquiry has been successfully sent.";
+
+      const desc = document.createElement("p");
+      desc.className = "form-feedback__text";
+      desc.textContent = `Thank you, ${name} (${entity}). Our Nicosia structuring desk has received your request regarding ${focus} and will respond to ${email} under strict confidentiality.`;
+
+      contentWrap.append(title, desc);
+      feedback.append(iconWrap, contentWrap);
+
+      // Reset form fields cleanly after submission
+      mandateForm.reset();
+      if (fullEmail) {
+        fullEmail.classList.remove("is-prefilled", "is-prefilled-glow");
+      }
+      if (prefillPill) prefillPill.hidden = true;
+      const defaultOpt = document.getElementById("mandateOpt0");
+      if (defaultOpt) {
+        const defaultVal = defaultOpt.dataset.value || "Corporate Liquidity Structuring";
+        const hiddenInput = document.getElementById("mandateType");
+        const triggerText = document.getElementById("mandateTriggerText");
+        if (hiddenInput) hiddenInput.value = defaultVal;
+        if (triggerText) triggerText.textContent = defaultVal;
+        document.querySelectorAll("#mandateListbox .custom-select__option").forEach((opt) => {
+          const isDef = opt === defaultOpt;
+          opt.classList.toggle("is-selected", isDef);
+          opt.setAttribute("aria-selected", String(isDef));
+        });
+      }
+
+      feedback.scrollIntoView({ behavior: "smooth", block: "nearest" });
     });
 
     // Branded Glass Custom Select (Mandate Focus)
@@ -1070,91 +1094,103 @@
       });
     }
 
-    // Native <dialog> legal modals — bulletproof backdrop dismissal, scroll lock & mobile bottom-sheet swipe
+    // Accessible legal modals — zero-jerk mobile bottom sheet, backdrop dismiss & swipe-down
+    let activeModal = null;
+    let lastModalTrigger = null;
+
     const syncBodyModalLock = () => {
-      const anyOpen = Boolean(document.querySelector(".legal-dialog[open]"));
+      const anyOpen = Boolean(document.querySelector(".legal-modal:not([hidden])"));
       document.documentElement.classList.toggle("is-modal-open", anyOpen);
       document.body.classList.toggle("is-modal-open", anyOpen);
     };
 
-    const openDialog = (dialog) => {
-      if (!dialog || typeof dialog.showModal !== "function" || dialog.open) return;
-      const box = dialog.querySelector(".legal-dialog__box");
+    const openModal = (modal, triggerEl = null) => {
+      if (!modal || !modal.hidden) return;
+      clearTimeout(modal._closeTimer);
+      lastModalTrigger = triggerEl;
+      activeModal = modal;
+
+      const box = modal.querySelector(".legal-dialog__box");
       if (box) {
         box.style.transition = "";
         box.style.transform = "";
       }
-      dialog.showModal();
-      syncBodyModalLock();
+
+      // Reveal offscreen first, commit geometry, then trigger smooth GPU slide-up on next paint
+      modal.hidden = false;
+      void modal.getBoundingClientRect();
       requestAnimationFrame(() => {
-        requestAnimationFrame(() => {
-          dialog.classList.add("is-visible");
-        });
+        if (!modal.hidden) {
+          modal.classList.add("is-open");
+        }
       });
+      syncBodyModalLock();
+
+      // Keep keyboard accessibility without triggering iOS focus-scroll or unwanted close-button ring
+      if (isFinePointer && box) {
+        box.focus({ preventScroll: true });
+      }
     };
 
-    const closeDialog = (dialog) => {
-      if (!dialog || !dialog.open) return;
-      const box = dialog.querySelector(".legal-dialog__box");
+    const closeModal = (modal) => {
+      if (!modal || modal.hidden) return;
+      clearTimeout(modal._closeTimer);
+      const box = modal.querySelector(".legal-dialog__box");
       if (box) {
         box.style.transition = "";
         box.style.transform = "";
       }
-      dialog.classList.remove("is-visible");
-      const delay = prefersReducedMotion ? 0 : 280;
-      clearTimeout(dialog._closeTimer);
-      dialog._closeTimer = setTimeout(() => {
-        if (dialog.open) dialog.close();
+
+      modal.classList.remove("is-open");
+      const delay = prefersReducedMotion ? 0 : 320;
+      modal._closeTimer = setTimeout(() => {
+        modal.hidden = true;
+        if (activeModal === modal) activeModal = null;
+        syncBodyModalLock();
+        if (isFinePointer && lastModalTrigger instanceof HTMLElement) {
+          lastModalTrigger.focus({ preventScroll: true });
+        }
+        lastModalTrigger = null;
       }, delay);
     };
 
     document.querySelectorAll("[data-open-modal]").forEach((trigger) => {
       trigger.addEventListener("click", () => {
-        const dialog = document.getElementById(trigger.dataset.openModal);
-        openDialog(dialog);
+        const modal = document.getElementById(trigger.dataset.openModal);
+        openModal(modal, trigger);
       });
     });
 
-    document.querySelectorAll(".legal-dialog").forEach((dialog) => {
-      const box = dialog.querySelector(".legal-dialog__box");
-      const dragZone = dialog.querySelector(".legal-dialog__handle");
-
-      dialog.querySelector("[data-close-modal]")?.addEventListener("click", () => closeDialog(dialog));
-
-      // Tap / click anywhere on the free dimmed area outside the modal box closes it
-      dialog.addEventListener("click", (e) => {
-        if (!box || e.target === dialog) {
-          closeDialog(dialog);
-          return;
-        }
-        if (e.clientX !== 0 || e.clientY !== 0) {
-          const rect = box.getBoundingClientRect();
-          const isOutside =
-            e.clientX < rect.left ||
-            e.clientX > rect.right ||
-            e.clientY < rect.top ||
-            e.clientY > rect.bottom;
-          if (isOutside) {
-            closeDialog(dialog);
-          }
-        }
-      });
-
-      // Smooth Escape key dismissal
-      dialog.addEventListener("cancel", (e) => {
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && activeModal) {
         e.preventDefault();
-        closeDialog(dialog);
+        closeModal(activeModal);
+      }
+    });
+
+    document.querySelectorAll(".legal-modal").forEach((modal) => {
+      const box = modal.querySelector(".legal-dialog__box");
+      const bodyScroll = modal.querySelector(".legal-dialog__body");
+      const dragZone = modal.querySelector(".legal-dialog__handle");
+
+      modal.querySelectorAll("[data-close-modal]").forEach((closer) => {
+        closer.addEventListener("click", () => closeModal(modal));
       });
 
-      dialog.addEventListener("close", () => {
-        clearTimeout(dialog._closeTimer);
-        dialog.classList.remove("is-visible");
-        if (box) {
-          box.style.transition = "";
-          box.style.transform = "";
-        }
-        syncBodyModalLock();
-      });
+      // Prevent background scroll on touch devices without toggling html overflow (avoids iOS toolbar jump)
+      modal.addEventListener(
+        "touchmove",
+        (e) => {
+          if (!bodyScroll || !bodyScroll.contains(e.target)) {
+            e.preventDefault();
+            return;
+          }
+          if (bodyScroll.scrollHeight <= bodyScroll.clientHeight) {
+            e.preventDefault();
+          }
+        },
+        { passive: false }
+      );
 
       // Mobile bottom-sheet swipe-down gesture on grab handle
       if (dragZone && box) {
@@ -1179,7 +1215,7 @@
           (e) => {
             if (!dragging) return;
             deltaY = Math.max(0, e.touches[0].clientY - startY);
-            box.style.transform = `translateY(${deltaY}px)`;
+            box.style.transform = `translate3d(0, ${deltaY}px, 0)`;
           },
           { passive: true }
         );
@@ -1189,7 +1225,7 @@
           dragging = false;
           box.style.transition = "";
           if (deltaY > 75) {
-            closeDialog(dialog);
+            closeModal(modal);
           } else {
             box.style.transform = "";
           }

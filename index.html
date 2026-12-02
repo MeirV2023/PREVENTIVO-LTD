@@ -1358,7 +1358,7 @@
 
               <div class="form-actions">
                 <button type="submit" class="btn btn--obsidian magnetic-target">
-                  <span>Prepare &amp; Submit Inquiry</span>
+                  <span>Submit Inquiry</span>
                   <span aria-hidden="true">↗</span>
                 </button>
                 <span class="form-note">Confidential · Subject to preliminary KYC/AML review</span>
@@ -1449,10 +1449,11 @@
   </footer>
 
   <!-- =========================================================
-       NATIVE <dialog> LEGAL MODALS (SWISS EDITORIAL + MOBILE BOTTOM SHEET)
+       ACCESSIBLE LEGAL MODALS (SWISS EDITORIAL + ZERO-JERK MOBILE BOTTOM SHEET)
        ========================================================= -->
-  <dialog class="legal-dialog" id="modalRegulatory" aria-labelledby="titleRegulatory">
-    <div class="legal-dialog__box">
+  <div class="legal-modal" id="modalRegulatory" role="dialog" aria-modal="true" aria-labelledby="titleRegulatory" hidden>
+    <div class="legal-modal__backdrop" data-close-modal></div>
+    <div class="legal-dialog__box" tabindex="-1">
       <div class="legal-dialog__handle" aria-hidden="true"><span></span></div>
       <div class="legal-dialog__head">
         <div>
@@ -1474,10 +1475,11 @@
         <a href="mailto:info@preventivoltd.com">info@preventivoltd.com</a>
       </div>
     </div>
-  </dialog>
+  </div>
 
-  <dialog class="legal-dialog" id="modalCompliance" aria-labelledby="titleCompliance">
-    <div class="legal-dialog__box">
+  <div class="legal-modal" id="modalCompliance" role="dialog" aria-modal="true" aria-labelledby="titleCompliance" hidden>
+    <div class="legal-modal__backdrop" data-close-modal></div>
+    <div class="legal-dialog__box" tabindex="-1">
       <div class="legal-dialog__handle" aria-hidden="true"><span></span></div>
       <div class="legal-dialog__head">
         <div>
@@ -1504,10 +1506,11 @@
         <a href="mailto:info@preventivoltd.com">info@preventivoltd.com</a>
       </div>
     </div>
-  </dialog>
+  </div>
 
-  <dialog class="legal-dialog" id="modalNoOffer" aria-labelledby="titleNoOffer">
-    <div class="legal-dialog__box">
+  <div class="legal-modal" id="modalNoOffer" role="dialog" aria-modal="true" aria-labelledby="titleNoOffer" hidden>
+    <div class="legal-modal__backdrop" data-close-modal></div>
+    <div class="legal-dialog__box" tabindex="-1">
       <div class="legal-dialog__handle" aria-hidden="true"><span></span></div>
       <div class="legal-dialog__head">
         <div>
@@ -1528,7 +1531,7 @@
         <a href="mailto:info@preventivoltd.com">info@preventivoltd.com</a>
       </div>
     </div>
-  </dialog>
+  </div>
 
   <script src="app.js" defer></script>
 </body>
