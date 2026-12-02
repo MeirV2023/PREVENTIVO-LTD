@@ -8,6 +8,7 @@
 
   const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const isFinePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  const isLiteMobile = !isFinePointer || window.innerWidth <= 768;
 
   const clamp = (val, min, max) => Math.min(Math.max(val, min), max);
   const lerp = (start, end, factor) => start + (end - start) * factor;
@@ -171,10 +172,15 @@
       cursorAura.style.transform = `translate3d(${auraX - 230}px, ${auraY - 230}px, 0)`;
     }
 
-    // Smooth multi-layer parallax + mouse depth
+    // Smooth multi-layer parallax + mouse depth (desktop viewports only)
     if (!prefersReducedMotion) {
+      const allowParallax = window.innerWidth > 900;
       for (let i = 0; i < parallaxItems.length; i++) {
         const item = parallaxItems[i];
+        if (!allowParallax) {
+          if (item.el.style.transform) item.el.style.transform = "";
+          continue;
+        }
         const rect = item.el.getBoundingClientRect();
         if (rect.bottom < -320 || rect.top > vh + 320) continue;
 
@@ -501,9 +507,12 @@
     if (!section || tiles.length === 0) return;
 
     const triggerFlip = (tile) => {
-      tile.classList.remove("is-flipping");
-      void tile.offsetWidth; // restart keyframe cleanly
-      tile.classList.add("is-flipping");
+      if (tile.classList.contains("is-flipping")) {
+        tile.classList.remove("is-flipping");
+        requestAnimationFrame(() => tile.classList.add("is-flipping"));
+      } else {
+        tile.classList.add("is-flipping");
+      }
     };
 
     const selectCurrency = (tile, withFlip = true) => {
@@ -519,27 +528,35 @@
     };
 
     tiles.forEach((tile) => {
+      const coin3d = tile.querySelector(".coin-3d");
+      coin3d?.addEventListener("animationend", () => {
+        tile.classList.remove("is-flipping");
+      });
+
       tile.addEventListener("click", () => selectCurrency(tile, true));
-      tile.addEventListener("pointerenter", () => selectCurrency(tile, true));
+      if (isFinePointer) {
+        tile.addEventListener("pointerenter", () => selectCurrency(tile, true));
+      }
       tile.addEventListener("focus", () => selectCurrency(tile, false));
     });
 
-    // Choreographed staggered 3D coin flip wave (exact Video 3 rhythm!)
+    // Choreographed staggered 3D coin flip wave (exact Video 3 rhythm, calmed on mobile)
     let stageVisible = false;
     const waveOrder = ["usd", "eur", "digital", "chf", "gbp"];
     let waveIdx = 0;
 
     if (!prefersReducedMotion) {
+      const waveInterval = isLiteMobile ? 2500 : 1850;
       setInterval(() => {
         if (!stageVisible) return;
         const targetKey = waveOrder[waveIdx % waveOrder.length];
         const targetTile = tiles.find((t) => t.dataset.currency === targetKey);
         if (targetTile) triggerFlip(targetTile);
         waveIdx++;
-      }, 1750);
+      }, waveInterval);
     }
 
-    // 3D Mouse Perspective Tilt on Currency Matrix
+    // 3D Mouse Perspective Tilt on Currency Matrix (desktop fine pointer only)
     if (matrix && isFinePointer && !prefersReducedMotion) {
       section.addEventListener(
         "pointermove",
@@ -563,17 +580,74 @@
 
     let cw = 0;
     let ch = 0;
+    let lastWidth = 0;
     let particles = [];
 
-    const resizeCanvas = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      cw = section.clientWidth;
+    const drawBackdropFrame = (timeVal) => {
+      if (!cw || !ch) return;
+      ctx.clearRect(0, 0, cw, ch);
+
+      // Diagonal volumetric god-rays streaming from top-right (Video 3 atmosphere!)
+      ctx.save();
+      ctx.translate(cw * 0.88, -ch * 0.08);
+      ctx.rotate(0.56);
+
+      const beams = [
+        { x: -160, w: 190, a: 0.055 + Math.sin(timeVal) * 0.014 },
+        { x: 40, w: 260, a: 0.072 + Math.cos(timeVal * 0.8) * 0.016 },
+        { x: 250, w: 130, a: 0.045 + Math.sin(timeVal * 1.3) * 0.012 },
+      ];
+
+      beams.forEach((b) => {
+        const grad = ctx.createLinearGradient(0, 0, 0, ch * 1.45);
+        grad.addColorStop(0, `rgba(215, 255, 236, ${b.a * 1.35})`);
+        grad.addColorStop(0.45, `rgba(34, 229, 132, ${b.a * 0.48})`);
+        grad.addColorStop(1, "rgba(5, 7, 9, 0)");
+        ctx.fillStyle = grad;
+        ctx.fillRect(b.x, 0, b.w, ch * 1.45);
+      });
+      ctx.restore();
+
+      // Ambient emerald radial glow behind 3D currency constellation
+      const orbGrad = ctx.createRadialGradient(cw * 0.72, ch * 0.48, 20, cw * 0.72, ch * 0.48, cw * 0.34);
+      orbGrad.addColorStop(0, "rgba(34, 229, 132, 0.13)");
+      orbGrad.addColorStop(0.55, "rgba(34, 229, 132, 0.035)");
+      orbGrad.addColorStop(1, "rgba(5, 7, 9, 0)");
+      ctx.fillStyle = orbGrad;
+      ctx.fillRect(0, 0, cw, ch);
+
+      // Drifting stardust particles
+      for (let i = 0; i < particles.length; i++) {
+        const p = particles[i];
+        if (!prefersReducedMotion && !isLiteMobile) {
+          p.x += p.vx;
+          p.y += p.vy;
+          if (p.x < -10) p.x = cw + 10;
+          if (p.y < -10) p.y = ch + 10;
+        }
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = p.emerald
+          ? `rgba(78, 255, 166, ${p.alpha})`
+          : `rgba(255, 255, 255, ${p.alpha * 0.85})`;
+        ctx.fill();
+      }
+    };
+
+    const resizeCanvas = (force = false) => {
+      const nextW = section.clientWidth;
+      if (!force && isLiteMobile && Math.abs(nextW - lastWidth) < 8) return;
+      lastWidth = nextW;
+
+      const dpr = isLiteMobile ? 1 : Math.min(window.devicePixelRatio || 1, 2);
+      cw = nextW;
       ch = section.clientHeight;
       canvas.width = Math.floor(cw * dpr);
       canvas.height = Math.floor(ch * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-      particles = Array.from({ length: 44 }, () => ({
+      const count = isLiteMobile ? 22 : 44;
+      particles = Array.from({ length: count }, () => ({
         x: Math.random() * cw,
         y: Math.random() * ch,
         r: Math.random() * 2 + 0.7,
@@ -582,10 +656,13 @@
         alpha: 0.16 + Math.random() * 0.55,
         emerald: Math.random() > 0.62,
       }));
+
+      // Always render crisp frame immediately (static on mobile = zero GPU contention)
+      drawBackdropFrame(0.6);
     };
 
-    resizeCanvas();
-    window.addEventListener("resize", resizeCanvas);
+    resizeCanvas(true);
+    window.addEventListener("resize", () => resizeCanvas(false), { passive: true });
 
     if ("IntersectionObserver" in window) {
       const obs = new IntersectionObserver(
@@ -599,61 +676,18 @@
       stageVisible = true;
     }
 
+    // On mobile / coarse pointers, keep the volumetric backdrop crisp & static so 3D coin flips stay 60fps
+    if (prefersReducedMotion || isLiteMobile) {
+      return;
+    }
+
     let t = 0;
     const renderCanvas = () => {
       if (stageVisible) {
         t += 0.008;
-        ctx.clearRect(0, 0, cw, ch);
-
-        // Diagonal volumetric god-rays streaming from top-right (Video 3 atmosphere!)
-        ctx.save();
-        ctx.translate(cw * 0.88, -ch * 0.08);
-        ctx.rotate(0.56);
-
-        const beams = [
-          { x: -160, w: 190, a: 0.055 + Math.sin(t) * 0.014 },
-          { x: 40, w: 260, a: 0.072 + Math.cos(t * 0.8) * 0.016 },
-          { x: 250, w: 130, a: 0.045 + Math.sin(t * 1.3) * 0.012 },
-        ];
-
-        beams.forEach((b) => {
-          const grad = ctx.createLinearGradient(0, 0, 0, ch * 1.45);
-          grad.addColorStop(0, `rgba(215, 255, 236, ${b.a * 1.35})`);
-          grad.addColorStop(0.45, `rgba(34, 229, 132, ${b.a * 0.48})`);
-          grad.addColorStop(1, "rgba(5, 7, 9, 0)");
-          ctx.fillStyle = grad;
-          ctx.fillRect(b.x, 0, b.w, ch * 1.45);
-        });
-        ctx.restore();
-
-        // Ambient emerald radial glow behind 3D currency constellation
-        const orbGrad = ctx.createRadialGradient(cw * 0.72, ch * 0.48, 20, cw * 0.72, ch * 0.48, cw * 0.34);
-        orbGrad.addColorStop(0, "rgba(34, 229, 132, 0.13)");
-        orbGrad.addColorStop(0.55, "rgba(34, 229, 132, 0.035)");
-        orbGrad.addColorStop(1, "rgba(5, 7, 9, 0)");
-        ctx.fillStyle = orbGrad;
-        ctx.fillRect(0, 0, cw, ch);
-
-        // Drifting stardust particles
-        for (let i = 0; i < particles.length; i++) {
-          const p = particles[i];
-          if (!prefersReducedMotion) {
-            p.x += p.vx;
-            p.y += p.vy;
-            if (p.x < -10) p.x = cw + 10;
-            if (p.y < -10) p.y = ch + 10;
-          }
-          ctx.beginPath();
-          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-          ctx.fillStyle = p.emerald
-            ? `rgba(78, 255, 166, ${p.alpha})`
-            : `rgba(255, 255, 255, ${p.alpha * 0.85})`;
-          ctx.fill();
-        }
+        drawBackdropFrame(t);
       }
-      if (!prefersReducedMotion) {
-        requestAnimationFrame(renderCanvas);
-      }
+      requestAnimationFrame(renderCanvas);
     };
 
     renderCanvas();
@@ -824,10 +858,12 @@
       });
     }
 
-    // Quick email bar -> smooth jump, pre-fill & unmistakable highlight glow on Corporate Email
+    // Quick email bar -> smooth jump directly to Mandate Form & glow Corporate Email
     const quickForm = document.getElementById("quickEmailForm");
     const quickInput = document.getElementById("quickEmailInput");
     const fullEmail = document.getElementById("emailAddress");
+    const emailFieldWrap = document.getElementById("emailAddressField");
+    const formCard = document.querySelector(".contact-form-card");
     const prefillPill = document.getElementById("emailPrefillPill");
 
     quickForm?.addEventListener("submit", (e) => {
@@ -836,6 +872,10 @@
         quickInput?.reportValidity();
         return;
       }
+
+      // Dismiss mobile keyboard cleanly before scrolling
+      quickInput.blur();
+
       if (fullEmail) {
         fullEmail.value = quickInput.value.trim();
         fullEmail.classList.remove("is-prefilled-glow");
@@ -843,15 +883,26 @@
       }
       if (prefillPill) prefillPill.hidden = false;
 
-      document.getElementById("contact")?.scrollIntoView({ behavior: "smooth", block: "start" });
+      const isCompact = window.innerWidth <= 900;
+      const scrollTarget = isCompact ? formCard || emailFieldWrap : formCard || document.getElementById("contact");
+
+      // Brief delay lets iOS Safari finish closing the keyboard so smooth scroll lands accurately
+      setTimeout(() => {
+        scrollTarget?.scrollIntoView({
+          behavior: "smooth",
+          block: isCompact ? "start" : "center",
+        });
+      }, isFinePointer ? 0 : 75);
 
       setTimeout(() => {
         if (fullEmail) {
-          fullEmail.focus({ preventScroll: true });
-          void fullEmail.offsetWidth;
-          fullEmail.classList.add("is-prefilled-glow");
+          if (isFinePointer) {
+            fullEmail.focus({ preventScroll: true });
+          }
+          fullEmail.classList.remove("is-prefilled-glow");
+          requestAnimationFrame(() => fullEmail.classList.add("is-prefilled-glow"));
         }
-      }, 520);
+      }, 540);
     });
 
     fullEmail?.addEventListener("input", () => {
@@ -1019,21 +1070,131 @@
       });
     }
 
-    // Native <dialog> legal modals with backdrop dismissal
+    // Native <dialog> legal modals — bulletproof backdrop dismissal, scroll lock & mobile bottom-sheet swipe
+    const syncBodyModalLock = () => {
+      const anyOpen = Boolean(document.querySelector(".legal-dialog[open]"));
+      document.documentElement.classList.toggle("is-modal-open", anyOpen);
+      document.body.classList.toggle("is-modal-open", anyOpen);
+    };
+
+    const openDialog = (dialog) => {
+      if (!dialog || typeof dialog.showModal !== "function" || dialog.open) return;
+      const box = dialog.querySelector(".legal-dialog__box");
+      if (box) {
+        box.style.transition = "";
+        box.style.transform = "";
+      }
+      dialog.showModal();
+      syncBodyModalLock();
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          dialog.classList.add("is-visible");
+        });
+      });
+    };
+
+    const closeDialog = (dialog) => {
+      if (!dialog || !dialog.open) return;
+      const box = dialog.querySelector(".legal-dialog__box");
+      if (box) {
+        box.style.transition = "";
+        box.style.transform = "";
+      }
+      dialog.classList.remove("is-visible");
+      const delay = prefersReducedMotion ? 0 : 280;
+      clearTimeout(dialog._closeTimer);
+      dialog._closeTimer = setTimeout(() => {
+        if (dialog.open) dialog.close();
+      }, delay);
+    };
+
     document.querySelectorAll("[data-open-modal]").forEach((trigger) => {
       trigger.addEventListener("click", () => {
         const dialog = document.getElementById(trigger.dataset.openModal);
-        if (dialog && typeof dialog.showModal === "function") {
-          dialog.showModal();
-        }
+        openDialog(dialog);
       });
     });
 
     document.querySelectorAll(".legal-dialog").forEach((dialog) => {
-      dialog.querySelector("[data-close-modal]")?.addEventListener("click", () => dialog.close());
+      const box = dialog.querySelector(".legal-dialog__box");
+      const dragZone = dialog.querySelector(".legal-dialog__handle");
+
+      dialog.querySelector("[data-close-modal]")?.addEventListener("click", () => closeDialog(dialog));
+
+      // Tap / click anywhere on the free dimmed area outside the modal box closes it
       dialog.addEventListener("click", (e) => {
-        if (e.target === dialog) dialog.close();
+        if (!box || e.target === dialog) {
+          closeDialog(dialog);
+          return;
+        }
+        if (e.clientX !== 0 || e.clientY !== 0) {
+          const rect = box.getBoundingClientRect();
+          const isOutside =
+            e.clientX < rect.left ||
+            e.clientX > rect.right ||
+            e.clientY < rect.top ||
+            e.clientY > rect.bottom;
+          if (isOutside) {
+            closeDialog(dialog);
+          }
+        }
       });
+
+      // Smooth Escape key dismissal
+      dialog.addEventListener("cancel", (e) => {
+        e.preventDefault();
+        closeDialog(dialog);
+      });
+
+      dialog.addEventListener("close", () => {
+        clearTimeout(dialog._closeTimer);
+        dialog.classList.remove("is-visible");
+        if (box) {
+          box.style.transition = "";
+          box.style.transform = "";
+        }
+        syncBodyModalLock();
+      });
+
+      // Mobile bottom-sheet swipe-down gesture on grab handle
+      if (dragZone && box) {
+        let startY = 0;
+        let deltaY = 0;
+        let dragging = false;
+
+        dragZone.addEventListener(
+          "touchstart",
+          (e) => {
+            if (window.innerWidth > 768 || e.touches.length !== 1) return;
+            dragging = true;
+            startY = e.touches[0].clientY;
+            deltaY = 0;
+            box.style.transition = "none";
+          },
+          { passive: true }
+        );
+
+        dragZone.addEventListener(
+          "touchmove",
+          (e) => {
+            if (!dragging) return;
+            deltaY = Math.max(0, e.touches[0].clientY - startY);
+            box.style.transform = `translateY(${deltaY}px)`;
+          },
+          { passive: true }
+        );
+
+        dragZone.addEventListener("touchend", () => {
+          if (!dragging) return;
+          dragging = false;
+          box.style.transition = "";
+          if (deltaY > 75) {
+            closeDialog(dialog);
+          } else {
+            box.style.transform = "";
+          }
+        });
+      }
     });
   }
 
@@ -1056,8 +1217,23 @@
   updateHeaderAndProgress();
   updateScrubHeadlines();
 
-  window.addEventListener("scroll", updateHeaderAndProgress, { passive: true });
-  window.addEventListener("resize", updateHeaderAndProgress, { passive: true });
-
-  requestAnimationFrame(kineticFrame);
+  if (isFinePointer) {
+    window.addEventListener("scroll", updateHeaderAndProgress, { passive: true });
+    window.addEventListener("resize", updateHeaderAndProgress, { passive: true });
+    requestAnimationFrame(kineticFrame);
+  } else {
+    // On mobile/touch devices, avoid an idle 60fps loop — run rAF-throttled updates on scroll/resize only
+    let scrollTicking = false;
+    const onTouchScrollOrResize = () => {
+      if (scrollTicking) return;
+      scrollTicking = true;
+      requestAnimationFrame(() => {
+        scrollTicking = false;
+        updateHeaderAndProgress();
+        updateScrubHeadlines();
+      });
+    };
+    window.addEventListener("scroll", onTouchScrollOrResize, { passive: true });
+    window.addEventListener("resize", onTouchScrollOrResize, { passive: true });
+  }
 })();

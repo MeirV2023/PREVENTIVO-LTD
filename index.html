@@ -15,7 +15,9 @@
   />
   <meta property="og:type" content="website" />
   <meta name="theme-color" content="#F4F5F7" />
-  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg?v=3" />
+  <link rel="shortcut icon" href="assets/favicon.svg?v=3" />
+  <link rel="apple-touch-icon" href="assets/favicon.svg?v=3" />
 
   <!-- Editorial Swiss Sans + Technical Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -42,7 +44,7 @@
     <div class="site-header__inner">
       <a href="#hero" class="brand" aria-label="Preventivo LTD Home">
         <span class="brand__mark" aria-hidden="true">
-          <svg viewBox="0 0 26 40" fill="none">
+          <svg viewBox="3 1 20 38" fill="none">
             <defs>
               <linearGradient id="logoFoldHeader" x1="4" y1="3" x2="14" y2="31" gradientUnits="userSpaceOnUse">
                 <stop offset="0%" stop-color="#FF4738" />
@@ -263,9 +265,13 @@
                 <div class="editorial-card__meta">
                   <div>
                     <strong>Nicosia Hub</strong>
-                    <span>Cyprus · EU Jurisdiction</span>
+                    <span class="editorial-card__sub">Cyprus · EU Jurisdiction</span>
                   </div>
-                  <span class="editorial-card__arrow" aria-hidden="true">↗</span>
+                  <span class="editorial-card__arrow" aria-hidden="true">
+                    <svg viewBox="0 0 20 20" fill="none">
+                      <path d="M5.5 14.5L14.5 5.5M14.5 5.5H7.25M14.5 5.5V12.75" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                  </span>
                 </div>
               </div>
             </div>
@@ -285,9 +291,13 @@
                 <div class="editorial-card__meta">
                   <div>
                     <strong>Cross-Border Desk</strong>
-                    <span>EEA · UK · International</span>
+                    <span class="editorial-card__sub">EEA · UK · International</span>
                   </div>
-                  <span class="editorial-card__arrow" aria-hidden="true">↗</span>
+                  <span class="editorial-card__arrow" aria-hidden="true">
+                    <svg viewBox="0 0 20 20" fill="none">
+                      <path d="M5.5 14.5L14.5 5.5M14.5 5.5H7.25M14.5 5.5V12.75" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                  </span>
                 </div>
               </div>
             </div>
@@ -672,15 +682,17 @@
 
               <div class="hub-core" aria-label="PREVENTIVO LTD Arranger Core">
                 <div class="hub-core__ring"></div>
-                <div class="hub-core__star">
-                  <svg viewBox="0 0 48 48" fill="none">
-                    <path d="M24 4L29.2 18.8L44 24L29.2 29.2L24 44L18.8 29.2L4 24L18.8 18.8L24 4Z" fill="url(#prismGrad)" />
+                <div class="hub-core__brand-mark" aria-hidden="true">
+                  <svg viewBox="3 1 20 38" fill="none">
                     <defs>
-                      <linearGradient id="prismGrad" x1="4" y1="4" x2="44" y2="44" gradientUnits="userSpaceOnUse">
-                        <stop stop-color="#3B6BFF"/>
-                        <stop offset="1" stop-color="#6C5CE7"/>
+                      <linearGradient id="hubFoldMark" x1="4" y1="3" x2="14" y2="31" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#FF4738" />
+                        <stop offset="68%" stop-color="#F22938" />
+                        <stop offset="100%" stop-color="#C91628" />
                       </linearGradient>
                     </defs>
+                    <path d="M 3.50 29.00 L 3.50 11.00 A 9.50 9.50 0 1 1 18.36 18.84 Z" fill="url(#hubFoldMark)" />
+                    <path d="M 16.67 20.00 L 18.36 21.16 A 9.50 9.50 0 1 1 3.50 29.00 Z" fill="#0B0E14" />
                   </svg>
                 </div>
                 <span class="hub-core__label">PREVENTIVO</span>
@@ -1372,7 +1384,7 @@
           </h2>
           <a href="#hero" class="brand brand--footer">
             <span class="brand__mark" aria-hidden="true">
-              <svg viewBox="0 0 26 40" fill="none">
+              <svg viewBox="3 1 20 38" fill="none">
                 <defs>
                   <linearGradient id="logoFoldFooter" x1="4" y1="3" x2="14" y2="31" gradientUnits="userSpaceOnUse">
                     <stop offset="0%" stop-color="#FF4738" />
@@ -1411,7 +1423,7 @@
               download="PREVENTIVO-LTD-Services-Brochure.pdf"
               class="footer-pdf-link"
             >
-              Services Brochure (PDF) ↓
+              Services Brochure (PDF)&nbsp;↓
             </a>
           </div>
 
@@ -1437,16 +1449,19 @@
   </footer>
 
   <!-- =========================================================
-       NATIVE <dialog> LEGAL MODALS
+       NATIVE <dialog> LEGAL MODALS (SWISS EDITORIAL + MOBILE BOTTOM SHEET)
        ========================================================= -->
   <dialog class="legal-dialog" id="modalRegulatory" aria-labelledby="titleRegulatory">
     <div class="legal-dialog__box">
+      <div class="legal-dialog__handle" aria-hidden="true"><span></span></div>
       <div class="legal-dialog__head">
         <div>
-          <span class="mono-kicker">LEGAL DISCLOSURE</span>
+          <span class="legal-dialog__kicker">01 / Legal Disclosure</span>
           <h2 id="titleRegulatory">Regulatory Disclaimer</h2>
         </div>
-        <button type="button" class="dialog-close" data-close-modal aria-label="Close modal">✕</button>
+        <button type="button" class="dialog-close" data-close-modal aria-label="Close modal">
+          <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 3.5L12.5 12.5M12.5 3.5L3.5 12.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+        </button>
       </div>
       <div class="legal-dialog__body">
         <p><strong>PREVENTIVO LTD</strong> (Registered Office: Machaira 3, Strovolos, Nicosia, 2049, Cyprus) operates solely as an independent non-bank arranger and facilitator of financing transactions between corporate borrowers and professional lenders.</p>
@@ -1454,17 +1469,24 @@
         <p>Financing transactions arranged by PREVENTIVO LTD are executed directly between the financing provider and the borrower through established regulated banking channels, typically denominated in Euros (EUR), Swiss francs (CHF), US dollars (USD), or British pounds (GBP).</p>
         <p>All services are conducted exclusively for corporate and professional counterparties subject to applicable laws and regulations of the Republic of Cyprus and the European Union.</p>
       </div>
+      <div class="legal-dialog__foot">
+        <span>PREVENTIVO LTD · Nicosia, Cyprus</span>
+        <a href="mailto:info@preventivoltd.com">info@preventivoltd.com</a>
+      </div>
     </div>
   </dialog>
 
   <dialog class="legal-dialog" id="modalCompliance" aria-labelledby="titleCompliance">
     <div class="legal-dialog__box">
+      <div class="legal-dialog__handle" aria-hidden="true"><span></span></div>
       <div class="legal-dialog__head">
         <div>
-          <span class="mono-kicker">AML / KYC STANDARDS</span>
+          <span class="legal-dialog__kicker">02 / AML &amp; KYC Standards</span>
           <h2 id="titleCompliance">Compliance &amp; Due Diligence</h2>
         </div>
-        <button type="button" class="dialog-close" data-close-modal aria-label="Close modal">✕</button>
+        <button type="button" class="dialog-close" data-close-modal aria-label="Close modal">
+          <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 3.5L12.5 12.5M12.5 3.5L3.5 12.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+        </button>
       </div>
       <div class="legal-dialog__body">
         <p><strong>PREVENTIVO LTD</strong> is committed to conducting all financing structuring and transaction coordination activities in accordance with applicable Cyprus and European Union anti-money laundering (AMLD) and counterparty due diligence standards.</p>
@@ -1477,22 +1499,33 @@
         </ul>
         <p>Counterparties may be required to provide supporting corporate documentation prior to lender introductions. All inquiries can be directed to <a href="mailto:info@preventivoltd.com">info@preventivoltd.com</a>.</p>
       </div>
+      <div class="legal-dialog__foot">
+        <span>PREVENTIVO LTD · EU AMLD Framework</span>
+        <a href="mailto:info@preventivoltd.com">info@preventivoltd.com</a>
+      </div>
     </div>
   </dialog>
 
   <dialog class="legal-dialog" id="modalNoOffer" aria-labelledby="titleNoOffer">
     <div class="legal-dialog__box">
+      <div class="legal-dialog__handle" aria-hidden="true"><span></span></div>
       <div class="legal-dialog__head">
         <div>
-          <span class="mono-kicker">IMPORTANT NOTICE</span>
+          <span class="legal-dialog__kicker">03 / Important Notice</span>
           <h2 id="titleNoOffer">No Offer / No Advice Notice</h2>
         </div>
-        <button type="button" class="dialog-close" data-close-modal aria-label="Close modal">✕</button>
+        <button type="button" class="dialog-close" data-close-modal aria-label="Close modal">
+          <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 3.5L12.5 12.5M12.5 3.5L3.5 12.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+        </button>
       </div>
       <div class="legal-dialog__body">
         <p>The information published on this website by <strong>PREVENTIVO LTD</strong> (Machaira 3, Strovolos, Nicosia, 2049, Cyprus) is provided strictly for general corporate informational purposes only.</p>
         <p>Nothing contained herein constitutes financial, investment, legal, regulatory, accounting, or tax advice, nor does it represent a public offer, commitment to lend, or solicitation to provide financing, credit, or investment services to the public or to retail consumers.</p>
         <p>Any potential financing arrangement is subject to independent underwriting, formal bilateral documentation between the respective borrower and regulated financing provider, and satisfactory completion of all legal and compliance due diligence requirements.</p>
+      </div>
+      <div class="legal-dialog__foot">
+        <span>PREVENTIVO LTD · Professional Counterparties Only</span>
+        <a href="mailto:info@preventivoltd.com">info@preventivoltd.com</a>
       </div>
     </div>
   </dialog>

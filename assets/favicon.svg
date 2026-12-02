@@ -1,14 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
   <defs>
-    <linearGradient id="favFold" x1="16" y1="8" x2="26" y2="52" gradientUnits="userSpaceOnUse">
+    <linearGradient id="favRibbon" x1="14" y1="4" x2="36" y2="54" gradientUnits="userSpaceOnUse">
       <stop offset="0%" stop-color="#FF4738"/>
       <stop offset="68%" stop-color="#F22938"/>
       <stop offset="100%" stop-color="#C91628"/>
     </linearGradient>
   </defs>
-  <rect width="64" height="64" rx="16" fill="#0B0E14"/>
-  <g transform="translate(16.5, 6) scale(1.28)">
-    <path d="M 3.50 29.00 L 3.50 11.00 A 9.50 9.50 0 1 1 18.36 18.84 Z" fill="url(#favFold)"/>
-    <path d="M 16.67 20.00 L 18.36 21.16 A 9.50 9.50 0 1 1 3.50 29.00 Z" fill="#FFFFFF"/>
+  <!-- Pure floating folded-ribbon mark centered with high-visibility proportions -->
+  <g transform="translate(12.2, 2.2) scale(1.52)">
+    <path d="M 3.50 29.00 L 3.50 11.00 A 9.50 9.50 0 1 1 18.36 18.84 Z" fill="url(#favRibbon)"/>
+    <path d="M 16.67 20.00 L 18.36 21.16 A 9.50 9.50 0 1 1 3.50 29.00 Z" fill="#0B0E14"/>
   </g>
 </svg>
