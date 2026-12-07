@@ -1679,13 +1679,15 @@ a {
 }
 
 .currency-mini-dots span {
-  width: 28px;
-  height: 28px;
+  width: 32px;
+  height: 32px;
   border-radius: 50%;
   display: grid;
   place-items: center;
-  font-size: 0.78rem;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
   font-weight: 700;
+  letter-spacing: 0.02em;
   background: #161e26;
   border: 1.5px solid #050709;
   color: var(--emerald-bright);
@@ -1960,14 +1962,34 @@ a {
 }
 
 .coin-3d__face span {
-  font-size: 2.35rem;
+  font-size: 1.32rem;
   font-weight: 800;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.02em;
+  line-height: 1.04;
+  text-align: center;
   background: linear-gradient(180deg, #ffffff 0%, #cfd8e3 55%, #8f9ead 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
   filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.55));
+}
+
+.coin-3d__face--stacked span {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: 1.12rem;
+}
+
+.coin-3d__face--stacked small {
+  display: block;
+  margin-top: 2px;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: #b7c6d6;
+  -webkit-text-fill-color: #b7c6d6;
 }
 
 .coin-3d__face--front {
@@ -1981,7 +2003,7 @@ a {
 
 .coin-3d__face--back span {
   font-family: var(--font-mono);
-  font-size: 1.15rem;
+  font-size: 0.92rem;
   letter-spacing: 0.08em;
 }
 
@@ -2002,8 +2024,9 @@ a {
   font-family: var(--font-mono);
   font-size: 0.68rem;
   font-weight: 600;
-  letter-spacing: 0.12em;
-  color: rgba(255, 255, 255, 0.46);
+  letter-spacing: 0.1em;
+  white-space: nowrap;
+  color: rgba(255, 255, 255, 0.48);
   transition: color 0.3s ease;
 }
 
@@ -4234,16 +4257,24 @@ a {
   }
 
   .coin-3d__face span {
-    font-size: 1.55rem;
+    font-size: 0.86rem;
+  }
+
+  .coin-3d__face--stacked span {
+    font-size: 0.72rem;
+  }
+
+  .coin-3d__face--stacked small {
+    font-size: 0.48rem;
   }
 
   .coin-3d__face--back span {
-    font-size: 0.85rem;
+    font-size: 0.64rem;
   }
 
   .coin-tile__tag {
     bottom: -20px;
-    font-size: 0.62rem;
+    font-size: 0.58rem;
   }
 
   .ecosystem-block,

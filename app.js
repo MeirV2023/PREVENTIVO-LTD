@@ -311,49 +311,49 @@
   }
 
   /* ========================================================================
-     4. INTERACTIVE LIQUIDITY CAPACITY & CAPITAL GAP CHART (VIDEO 1 00:06–00:09)
+     4. INTERACTIVE INVESTMENT ADVISORY & PORTFOLIO ALLOCATION MODEL
      ======================================================================== */
   const SCENARIOS = {
-    growth: {
-      badge: "Bridge Facility Active",
-      thresholdTop: "43%",
-      bars: [
-        { label: "M1", base: 44, bridge: 0, baseVal: "€1.8M", bridgeVal: "€0.0M", phase: "Month 01 · Scoping" },
-        { label: "M2", base: 46, bridge: 0, baseVal: "€1.9M", bridgeVal: "€0.0M", phase: "Month 02 · KYC & Mandate" },
-        { label: "M3", base: 48, bridge: 12, baseVal: "€2.0M", bridgeVal: "+€0.6M", phase: "Month 03 · Tranche A" },
-        { label: "M4", base: 50, bridge: 22, baseVal: "€2.1M", bridgeVal: "+€1.1M", phase: "Month 04 · Expansion" },
-        { label: "M5", base: 52, bridge: 34, baseVal: "€2.2M", bridgeVal: "+€1.8M", phase: "Month 05 · Peak Liquidity" },
-        { label: "M6", base: 51, bridge: 28, baseVal: "€2.2M", bridgeVal: "+€1.5M", phase: "Month 06 · Working Cap" },
-        { label: "M7", base: 50, bridge: 38, baseVal: "€2.1M", bridgeVal: "+€2.1M", phase: "Month 07 · Scale Bridge" },
-        { label: "M8", base: 50, bridge: 24, baseVal: "€2.1M", bridgeVal: "+€1.3M", phase: "Month 08 · Refinance Exit" },
-      ],
-    },
-    crossborder: {
-      badge: "Multi-Currency Corridor",
+    balanced: {
+      badge: "Balanced Advisory Target",
       thresholdTop: "46%",
       bars: [
-        { label: "Q1", base: 40, bridge: 10, baseVal: "CHF 1.5M", bridgeVal: "+CHF 0.5M", phase: "Q1 · EEA Trade Line" },
-        { label: "Q2", base: 42, bridge: 24, baseVal: "CHF 1.6M", bridgeVal: "+CHF 1.2M", phase: "Q2 · Supplier Settlement" },
-        { label: "Q3", base: 45, bridge: 35, baseVal: "CHF 1.8M", bridgeVal: "+CHF 1.9M", phase: "Q3 · Cross-Border Peak" },
-        { label: "Q4", base: 44, bridge: 28, baseVal: "CHF 1.7M", bridgeVal: "+CHF 1.5M", phase: "Q4 · Receivable Bridge" },
-        { label: "Q5", base: 46, bridge: 38, baseVal: "CHF 1.8M", bridgeVal: "+CHF 2.2M", phase: "Q5 · UK/EU Corridor" },
-        { label: "Q6", base: 45, bridge: 30, baseVal: "CHF 1.8M", bridgeVal: "+CHF 1.6M", phase: "Q6 · Inventory Cycle" },
-        { label: "Q7", base: 44, bridge: 22, baseVal: "CHF 1.7M", bridgeVal: "+CHF 1.1M", phase: "Q7 · Amortization" },
-        { label: "Q8", base: 46, bridge: 16, baseVal: "CHF 1.8M", bridgeVal: "+CHF 0.8M", phase: "Q8 · Renewal Window" },
+        { label: "Y1", base: 46, bridge: 12, baseVal: "€550K", bridgeVal: "+€450K", phase: "Year 01 · Initial Allocation" },
+        { label: "Y2", base: 47, bridge: 16, baseVal: "€570K", bridgeVal: "+€500K", phase: "Year 02 · Dividend Reinvest" },
+        { label: "Y3", base: 48, bridge: 20, baseVal: "€590K", bridgeVal: "+€560K", phase: "Year 03 · Core Rebalance" },
+        { label: "Y4", base: 49, bridge: 24, baseVal: "€610K", bridgeVal: "+€620K", phase: "Year 04 · Global Diversification" },
+        { label: "Y5", base: 50, bridge: 29, baseVal: "€635K", bridgeVal: "+€695K", phase: "Year 05 · Compounding Core" },
+        { label: "Y6", base: 51, bridge: 33, baseVal: "€660K", bridgeVal: "+€765K", phase: "Year 06 · Yield & Equity Blend" },
+        { label: "Y7", base: 52, bridge: 37, baseVal: "€685K", bridgeVal: "+€845K", phase: "Year 07 · Risk-Adjusted Growth" },
+        { label: "Y8", base: 53, bridge: 41, baseVal: "€710K", bridgeVal: "+€930K", phase: "Year 08 · Mature Horizon" },
       ],
     },
-    project: {
-      badge: "SPV Milestone Tranches",
-      thresholdTop: "40%",
+    growth: {
+      badge: "Equity Growth Strategy",
+      thresholdTop: "42%",
       bars: [
-        { label: "S1", base: 36, bridge: 16, baseVal: "€3.0M", bridgeVal: "+€1.4M", phase: "Stage 01 · SPV Setup" },
-        { label: "S2", base: 42, bridge: 24, baseVal: "€3.5M", bridgeVal: "+€2.2M", phase: "Stage 02 · Asset Acquisition" },
-        { label: "S3", base: 48, bridge: 32, baseVal: "€4.0M", bridgeVal: "+€3.1M", phase: "Stage 03 · Capex Drawdown" },
-        { label: "S4", base: 52, bridge: 36, baseVal: "€4.3M", bridgeVal: "+€3.6M", phase: "Stage 04 · Execution Peak" },
-        { label: "S5", base: 52, bridge: 28, baseVal: "€4.3M", bridgeVal: "+€2.7M", phase: "Stage 05 · Commissioning" },
-        { label: "S6", base: 50, bridge: 20, baseVal: "€4.1M", bridgeVal: "+€1.9M", phase: "Stage 06 · Stabilization" },
-        { label: "S7", base: 54, bridge: 14, baseVal: "€4.5M", bridgeVal: "+€1.2M", phase: "Stage 07 · Yield Ramp" },
-        { label: "S8", base: 56, bridge: 8, baseVal: "€4.8M", bridgeVal: "+€0.7M", phase: "Stage 08 · Senior Takeout" },
+        { label: "Y1", base: 34, bridge: 20, baseVal: "€300K", bridgeVal: "+€700K", phase: "Year 01 · Blue-Chip Entry" },
+        { label: "Y2", base: 34, bridge: 26, baseVal: "€315K", bridgeVal: "+€785K", phase: "Year 02 · S&P 500 & Tech Core" },
+        { label: "Y3", base: 35, bridge: 32, baseVal: "€330K", bridgeVal: "+€885K", phase: "Year 03 · Earnings Expansion" },
+        { label: "Y4", base: 36, bridge: 38, baseVal: "€345K", bridgeVal: "+€995K", phase: "Year 04 · Sector Rebalance" },
+        { label: "Y5", base: 37, bridge: 44, baseVal: "€360K", bridgeVal: "+€1.12M", phase: "Year 05 · Equity Compounding" },
+        { label: "Y6", base: 38, bridge: 48, baseVal: "€375K", bridgeVal: "+€1.26M", phase: "Year 06 · Global Leaders" },
+        { label: "Y7", base: 39, bridge: 52, baseVal: "€395K", bridgeVal: "+€1.41M", phase: "Year 07 · Long-Term Appreciation" },
+        { label: "Y8", base: 40, bridge: 55, baseVal: "€415K", bridgeVal: "+€1.58M", phase: "Year 08 · Target Growth Horizon" },
+      ],
+    },
+    income: {
+      badge: "Capital Preservation Focus",
+      thresholdTop: "49%",
+      bars: [
+        { label: "Y1", base: 52, bridge: 8, baseVal: "€750K", bridgeVal: "+€250K", phase: "Year 01 · Sovereign Bond Ladder" },
+        { label: "Y2", base: 54, bridge: 10, baseVal: "€785K", bridgeVal: "+€270K", phase: "Year 02 · Coupon Reinvestment" },
+        { label: "Y3", base: 56, bridge: 12, baseVal: "€820K", bridgeVal: "+€295K", phase: "Year 03 · Investment-Grade Yield" },
+        { label: "Y4", base: 58, bridge: 14, baseVal: "€860K", bridgeVal: "+€320K", phase: "Year 04 · Duration Rollover" },
+        { label: "Y5", base: 60, bridge: 16, baseVal: "€900K", bridgeVal: "+€345K", phase: "Year 05 · Steady Income Core" },
+        { label: "Y6", base: 62, bridge: 18, baseVal: "€945K", bridgeVal: "+€375K", phase: "Year 06 · Dividend Cushion" },
+        { label: "Y7", base: 64, bridge: 20, baseVal: "€990K", bridgeVal: "+€405K", phase: "Year 07 · Inflation Shield" },
+        { label: "Y8", base: 66, bridge: 22, baseVal: "€1.04M", bridgeVal: "+€440K", phase: "Year 08 · Preserved Capital" },
       ],
     },
   };
@@ -367,7 +367,7 @@
     const tabs = document.querySelectorAll(".scenario-tab");
     if (!panel || !barsRoot) return;
 
-    let currentScenario = "growth";
+    let currentScenario = "balanced";
     let chartInView = false;
 
     const showTooltip = (barEl, item) => {
@@ -398,7 +398,7 @@
         const btn = document.createElement("button");
         btn.type = "button";
         btn.className = "cap-bar";
-        btn.setAttribute("aria-label", `${item.phase}: Senior ${item.baseVal}, Structured Tranche ${item.bridgeVal}`);
+        btn.setAttribute("aria-label", `${item.phase}: Defensive Core ${item.baseVal}, Active Securities ${item.bridgeVal}`);
         btn.innerHTML = `
           <span class="cap-bar__stack">
             <span class="cap-bar__bridge" data-h="${item.bridge}"></span>
@@ -425,10 +425,10 @@
         }
       });
 
-      // Highlight the standout tranche bar automatically (mirrors Video 1!)
+      // Highlight a standout year bar automatically
       setTimeout(() => {
         const bars = barsRoot.querySelectorAll(".cap-bar");
-        const focusIdx = key === "growth" ? 4 : key === "crossborder" ? 2 : 3;
+        const focusIdx = key === "balanced" ? 4 : key === "growth" ? 5 : 4;
         if (bars[focusIdx] && data.bars[focusIdx]) {
           showTooltip(bars[focusIdx], data.bars[focusIdx]);
         }
@@ -466,38 +466,38 @@
   }
 
   /* ========================================================================
-     5. OBSIDIAN 3D MULTI-CURRENCY STAGE + VOLUMETRIC CANVAS (VIDEO 3)
+     5. OBSIDIAN 3D GLOBAL SECURITIES STAGE + VOLUMETRIC CANVAS (VIDEO 3)
      ======================================================================== */
-  const CURRENCY_RAILS = {
-    eur: {
-      code: "EUR · €",
-      title: "Eurozone & EEA Corporate Liquidity",
-      desc: "Direct SEPA & TARGET2 regulated institutional settlement for European SMEs, holding companies, and cross-border commercial mandates.",
+  const SECURITIES_PROFILES = {
+    spx: {
+      code: "S&P 500 · INDEX ETF",
+      title: "US Broad-Market Equity Benchmark",
+      desc: "Core diversified exposure to 500 leading US large-cap corporations via highly liquid UCITS and US-listed index ETFs for disciplined long-term capital growth.",
     },
-    usd: {
-      code: "USD · $",
-      title: "International Trade & Dollar Facilities",
-      desc: "Structured cross-border USD liquidity arranged through regulated correspondent banking infrastructure for global commercial borrowers.",
+    aapl: {
+      code: "AAPL · NASDAQ",
+      title: "Apple Inc. — Global Consumer Tech Leader",
+      desc: "Premier mega-cap US equity characterized by recurring ecosystem cash flows, global institutional liquidity, and disciplined capital return programs.",
     },
-    gbp: {
-      code: "GBP · £",
-      title: "UK & Commonwealth Counterparty Corridor",
-      desc: "Bespoke sterling financing structures tailored for UK-linked enterprises, holding structures, and property or project vehicles.",
+    msft: {
+      code: "MSFT · NASDAQ",
+      title: "Microsoft Corp. — Enterprise Cloud & AI",
+      desc: "Foundational enterprise software and cloud infrastructure blue-chip equity widely held across institutional core-growth and dividend-growth allocations.",
     },
-    chf: {
-      code: "CHF · ₣",
-      title: "Swiss Franc Institutional Structuring",
-      desc: "High-stability Swiss franc financing frameworks connecting European borrowers with vetted DACH and international private lenders.",
+    nvda: {
+      code: "NVDA · NASDAQ",
+      title: "NVIDIA Corp. — AI Compute Infrastructure",
+      desc: "High-liquidity global semiconductor leader representing targeted growth exposure within balanced risk-managed equity mandates.",
     },
-    digital: {
-      code: "DIGITAL · ◈",
-      title: "Digital Innovation & Modern Treasury",
-      desc: "Strategic advisory on compliant corporate structures bridging traditional regulated banking infrastructure with modern digital asset models.",
+    bonds: {
+      code: "US / EU BONDS · FIXED INCOME",
+      title: "Sovereign & Investment-Grade Fixed Income",
+      desc: "US Treasury notes, European government bonds, and high-grade corporate issues structured for predictable coupon yield, capital preservation, and portfolio stability.",
     },
   };
 
   function initObsidianStage() {
-    const section = document.getElementById("currencies");
+    const section = document.getElementById("securities");
     const canvas = document.getElementById("obsidianCanvas");
     const matrix = document.getElementById("currencyMatrix");
     const tiles = Array.from(document.querySelectorAll(".coin-tile"));
@@ -515,9 +515,9 @@
       }
     };
 
-    const selectCurrency = (tile, withFlip = true) => {
-      const key = tile.dataset.currency;
-      const info = CURRENCY_RAILS[key];
+    const selectSecurity = (tile, withFlip = true) => {
+      const key = tile.dataset.security;
+      const info = SECURITIES_PROFILES[key];
       if (!info) return;
 
       tiles.forEach((t) => t.classList.toggle("is-selected", t === tile));
@@ -533,16 +533,16 @@
         tile.classList.remove("is-flipping");
       });
 
-      tile.addEventListener("click", () => selectCurrency(tile, true));
+      tile.addEventListener("click", () => selectSecurity(tile, true));
       if (isFinePointer) {
-        tile.addEventListener("pointerenter", () => selectCurrency(tile, true));
+        tile.addEventListener("pointerenter", () => selectSecurity(tile, true));
       }
-      tile.addEventListener("focus", () => selectCurrency(tile, false));
+      tile.addEventListener("focus", () => selectSecurity(tile, false));
     });
 
-    // Choreographed staggered 3D coin flip wave (exact Video 3 rhythm, calmed on mobile)
+    // Choreographed staggered 3D security tile flip wave (exact Video 3 rhythm, calmed on mobile)
     let stageVisible = false;
-    const waveOrder = ["usd", "eur", "digital", "chf", "gbp"];
+    const waveOrder = ["aapl", "spx", "bonds", "nvda", "msft"];
     let waveIdx = 0;
 
     if (!prefersReducedMotion) {
@@ -550,7 +550,7 @@
       setInterval(() => {
         if (!stageVisible) return;
         const targetKey = waveOrder[waveIdx % waveOrder.length];
-        const targetTile = tiles.find((t) => t.dataset.currency === targetKey);
+        const targetTile = tiles.find((t) => t.dataset.security === targetKey);
         if (targetTile) triggerFlip(targetTile);
         waveIdx++;
       }, waveInterval);
@@ -923,21 +923,21 @@
       const name = document.getElementById("fullName")?.value.trim();
       const email = document.getElementById("emailAddress")?.value.trim();
       const entity = document.getElementById("companyName")?.value.trim();
-      const focus = document.getElementById("mandateType")?.value || "Corporate Financing Inquiry";
+      const focus = document.getElementById("mandateType")?.value || "Investment Inquiry";
       const message = document.getElementById("mandateMessage")?.value.trim();
       const confirmed = document.getElementById("professionalConfirm")?.checked;
 
       if (!name || !email || !entity || !message || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
         feedback.hidden = false;
         feedback.className = "form-feedback is-error";
-        feedback.textContent = "Please complete all required corporate contact fields with a valid email address.";
+        feedback.textContent = "Please complete all required fields with a valid email address.";
         return;
       }
 
       if (!confirmed) {
         feedback.hidden = false;
         feedback.className = "form-feedback is-error";
-        feedback.textContent = "Please confirm that this inquiry is submitted on behalf of a business or professional counterparty.";
+        feedback.textContent = "Please confirm the acknowledgment checkbox before submitting your inquiry.";
         return;
       }
 
@@ -965,7 +965,7 @@
 
       const desc = document.createElement("p");
       desc.className = "form-feedback__text";
-      desc.textContent = `Thank you, ${name} (${entity}). Our Nicosia structuring desk has received your request regarding ${focus} and will respond to ${email} under strict confidentiality.`;
+      desc.textContent = `Thank you, ${name} (${entity}). Our Nicosia investment desk has received your inquiry regarding ${focus} and will respond to ${email} under strict confidentiality.`;
 
       contentWrap.append(title, desc);
       feedback.append(iconWrap, contentWrap);
@@ -978,7 +978,7 @@
       if (prefillPill) prefillPill.hidden = true;
       const defaultOpt = document.getElementById("mandateOpt0");
       if (defaultOpt) {
-        const defaultVal = defaultOpt.dataset.value || "Corporate Liquidity Structuring";
+        const defaultVal = defaultOpt.dataset.value || "Securities Buy & Sell";
         const hiddenInput = document.getElementById("mandateType");
         const triggerText = document.getElementById("mandateTriggerText");
         if (hiddenInput) hiddenInput.value = defaultVal;
