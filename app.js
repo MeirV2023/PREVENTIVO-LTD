@@ -311,158 +311,285 @@
   }
 
   /* ========================================================================
-     4. INTERACTIVE INVESTMENT ADVISORY & PORTFOLIO ALLOCATION MODEL
+     4. INTERACTIVE GLOBAL MARKET COVERAGE WORLD MAP (SWISS CARTOGRAPHY)
      ======================================================================== */
-  const SCENARIOS = {
-    balanced: {
-      badge: "Balanced Advisory Target",
-      thresholdTop: "46%",
-      bars: [
-        { label: "Y1", base: 46, bridge: 12, baseVal: "€550K", bridgeVal: "+€450K", phase: "Year 01 · Initial Allocation" },
-        { label: "Y2", base: 47, bridge: 16, baseVal: "€570K", bridgeVal: "+€500K", phase: "Year 02 · Dividend Reinvest" },
-        { label: "Y3", base: 48, bridge: 20, baseVal: "€590K", bridgeVal: "+€560K", phase: "Year 03 · Core Rebalance" },
-        { label: "Y4", base: 49, bridge: 24, baseVal: "€610K", bridgeVal: "+€620K", phase: "Year 04 · Global Diversification" },
-        { label: "Y5", base: 50, bridge: 29, baseVal: "€635K", bridgeVal: "+€695K", phase: "Year 05 · Compounding Core" },
-        { label: "Y6", base: 51, bridge: 33, baseVal: "€660K", bridgeVal: "+€765K", phase: "Year 06 · Yield & Equity Blend" },
-        { label: "Y7", base: 52, bridge: 37, baseVal: "€685K", bridgeVal: "+€845K", phase: "Year 07 · Risk-Adjusted Growth" },
-        { label: "Y8", base: 53, bridge: 41, baseVal: "€710K", bridgeVal: "+€930K", phase: "Year 08 · Mature Horizon" },
-      ],
+  const MARKET_REGIONS = {
+    all: {
+      badge: "GLOBAL COVERAGE",
+      status: "3 Core Regions",
+      title: "Nicosia Desk to Global Exchanges",
+      venues: ["NYSE", "NASDAQ", "LSE", "XETRA", "TSE", "SGX"],
+      instruments: "S&P 500 ETFs · Global Blue-Chip Equities · US & EU Sovereign & IG Bonds",
+      desc: "Coordinating securities buy/sell execution and independent advisory from Nicosia via licensed international brokerage partners.",
     },
-    growth: {
-      badge: "Equity Growth Strategy",
-      thresholdTop: "42%",
-      bars: [
-        { label: "Y1", base: 34, bridge: 20, baseVal: "€300K", bridgeVal: "+€700K", phase: "Year 01 · Blue-Chip Entry" },
-        { label: "Y2", base: 34, bridge: 26, baseVal: "€315K", bridgeVal: "+€785K", phase: "Year 02 · S&P 500 & Tech Core" },
-        { label: "Y3", base: 35, bridge: 32, baseVal: "€330K", bridgeVal: "+€885K", phase: "Year 03 · Earnings Expansion" },
-        { label: "Y4", base: 36, bridge: 38, baseVal: "€345K", bridgeVal: "+€995K", phase: "Year 04 · Sector Rebalance" },
-        { label: "Y5", base: 37, bridge: 44, baseVal: "€360K", bridgeVal: "+€1.12M", phase: "Year 05 · Equity Compounding" },
-        { label: "Y6", base: 38, bridge: 48, baseVal: "€375K", bridgeVal: "+€1.26M", phase: "Year 06 · Global Leaders" },
-        { label: "Y7", base: 39, bridge: 52, baseVal: "€395K", bridgeVal: "+€1.41M", phase: "Year 07 · Long-Term Appreciation" },
-        { label: "Y8", base: 40, bridge: 55, baseVal: "€415K", bridgeVal: "+€1.58M", phase: "Year 08 · Target Growth Horizon" },
-      ],
+    americas: {
+      badge: "AMERICAS",
+      status: "Equities & Fixed Income",
+      title: "North American Capital Markets",
+      venues: ["NYSE", "NASDAQ", "CME", "TSX"],
+      instruments: "S&P 500 ETFs · AAPL · MSFT · NVDA · US Treasury Notes & IG Corporate Bonds",
+      desc: "Deepest public equity and sovereign debt liquidity globally — supporting core index allocations, blue-chip growth, and USD treasury ladders.",
     },
-    income: {
-      badge: "Capital Preservation Focus",
-      thresholdTop: "49%",
-      bars: [
-        { label: "Y1", base: 52, bridge: 8, baseVal: "€750K", bridgeVal: "+€250K", phase: "Year 01 · Sovereign Bond Ladder" },
-        { label: "Y2", base: 54, bridge: 10, baseVal: "€785K", bridgeVal: "+€270K", phase: "Year 02 · Coupon Reinvestment" },
-        { label: "Y3", base: 56, bridge: 12, baseVal: "€820K", bridgeVal: "+€295K", phase: "Year 03 · Investment-Grade Yield" },
-        { label: "Y4", base: 58, bridge: 14, baseVal: "€860K", bridgeVal: "+€320K", phase: "Year 04 · Duration Rollover" },
-        { label: "Y5", base: 60, bridge: 16, baseVal: "€900K", bridgeVal: "+€345K", phase: "Year 05 · Steady Income Core" },
-        { label: "Y6", base: 62, bridge: 18, baseVal: "€945K", bridgeVal: "+€375K", phase: "Year 06 · Dividend Cushion" },
-        { label: "Y7", base: 64, bridge: 20, baseVal: "€990K", bridgeVal: "+€405K", phase: "Year 07 · Inflation Shield" },
-        { label: "Y8", base: 66, bridge: 22, baseVal: "€1.04M", bridgeVal: "+€440K", phase: "Year 08 · Preserved Capital" },
-      ],
+    europe: {
+      badge: "EUROPE & UK",
+      status: "Capital Markets",
+      title: "European & UK Exchange Corridors",
+      venues: ["LSE", "XETRA", "SIX Swiss", "Euronext"],
+      instruments: "Euro Stoxx 50 · UCITS ETFs · German Bunds · UK Gilts & IG Eurobonds",
+      desc: "Anchored from Nicosia, Cyprus with direct access to premier European equity benchmarks, UCITS index funds, and EUR/CHF/GBP fixed income.",
+    },
+    apac: {
+      badge: "ASIA PACIFIC",
+      status: "Market Opportunities",
+      title: "Asia-Pacific Equities & Regional Benchmarks",
+      venues: ["TSE / JPX", "HKEX", "SGX", "ASX"],
+      instruments: "Nikkei 225 & APAC ETFs · Semiconductor Leaders · Regional Investment-Grade Credit",
+      desc: "Selective global diversification across Japan, Singapore, Hong Kong, and Australia complementing US and European core holdings.",
     },
   };
 
-  function initCapacityChart() {
-    const panel = document.getElementById("capacityPanel");
-    const barsRoot = document.getElementById("capacityBars");
-    const tooltip = document.getElementById("capacityTooltip");
-    const alertPill = document.getElementById("capacityAlertPill");
-    const thresholdLine = document.getElementById("capacityThreshold");
-    const tabs = document.querySelectorAll(".scenario-tab");
-    if (!panel || !barsRoot) return;
+  const MARKET_HUBS = {
+    nicosia: {
+      region: "europe",
+      badge: "NICOSIA HQ · CYPRUS",
+      status: "Advisory Desk",
+      title: "PREVENTIVO LTD — European Hub",
+      venues: ["Cyprus EU", "Common Law", "Partner Custody"],
+      instruments: "Investment Consulting · Asset Allocation · Multi-Market Coordination",
+      desc: "Central Nicosia advisory desk coordinating research, portfolio strategy, and regulated partner execution across Americas, Europe, and APAC.",
+    },
+    newyork: {
+      region: "americas",
+      badge: "NEW YORK · USA",
+      status: "Primary Liquidity",
+      title: "NYSE & NASDAQ Equities Desk",
+      venues: ["NYSE", "NASDAQ", "US Treasuries"],
+      instruments: "S&P 500 ETFs · AAPL · MSFT · NVDA · US Sovereign & Corporate Bonds",
+      desc: "Primary global venue for US mega-cap equities, benchmark ETFs, and liquid US Treasury fixed-income securities.",
+    },
+    chicago: {
+      region: "americas",
+      badge: "CHICAGO · USA",
+      status: "Benchmark Liquidity",
+      title: "CME & CBOE Market Infrastructure",
+      venues: ["CME", "CBOE", "US Indices"],
+      instruments: "Index Benchmarks · Volatility & Rate Reference Markets · Fixed-Income Pricing",
+      desc: "Core North American institutional pricing benchmark supporting macro research and portfolio risk hedging analytics.",
+    },
+    toronto: {
+      region: "americas",
+      badge: "TORONTO · CANADA",
+      status: "North America",
+      title: "Toronto Stock Exchange (TSX)",
+      venues: ["TSX", "North American Credit"],
+      instruments: "Resource & Dividend Equities · Investment-Grade Corporate Bonds",
+      desc: "Complementary North American public equity and real-asset exposure for diversified dividend and inflation-resilient allocations.",
+    },
+    london: {
+      region: "europe",
+      badge: "LONDON · UK",
+      status: "Global Financial Hub",
+      title: "London Stock Exchange (LSE)",
+      venues: ["LSE", "FTSE 100", "UCITS ETFs"],
+      instruments: "USD/EUR/GBP UCITS ETFs · International Equities · UK Gilts & Eurobonds",
+      desc: "Premier European hub for UCITS S&P 500 and global bond ETFs alongside FTSE blue-chip dividend equities.",
+    },
+    frankfurt: {
+      region: "europe",
+      badge: "FRANKFURT · GERMANY",
+      status: "Eurozone Core",
+      title: "XETRA & Eurex Continental Hub",
+      venues: ["XETRA", "Eurex", "DAX 40"],
+      instruments: "Euro Stoxx 50 ETFs · German Bunds · European Investment-Grade Bonds",
+      desc: "Primary Eurozone electronic equity and sovereign bond clearing center for EUR-denominated portfolio cores.",
+    },
+    zurich: {
+      region: "europe",
+      badge: "ZURICH · SWITZERLAND",
+      status: "Defensive Quality",
+      title: "SIX Swiss Exchange",
+      venues: ["SIX Swiss", "SMI"],
+      instruments: "Swiss Healthcare & Consumer Staples · CHF Investment-Grade Bonds",
+      desc: "High-quality defensive European blue-chip equities and Swiss franc fixed-income stability.",
+    },
+    tokyo: {
+      region: "apac",
+      badge: "TOKYO · JAPAN",
+      status: "APAC Anchor",
+      title: "Tokyo Stock Exchange (TSE / JPX)",
+      venues: ["TSE", "TOPIX", "Nikkei 225"],
+      instruments: "Japanese Industrial & Tech Leaders · Broad Japan Index ETFs",
+      desc: "Deepest developed-market Asian exchange offering corporate-governance tailwinds and global industrial diversification.",
+    },
+    hongkong: {
+      region: "apac",
+      badge: "HONG KONG · APAC",
+      status: "Regional Gateway",
+      title: "Hong Kong Exchanges (HKEX)",
+      venues: ["HKEX", "Asian Blue-Chips"],
+      instruments: "Pan-Asian Technology & Consumer Equities · Regional ETFs",
+      desc: "Strategic gateway to high-liquidity East Asian multinational enterprises and regional growth allocations.",
+    },
+    singapore: {
+      region: "apac",
+      badge: "SINGAPORE · ASEAN",
+      status: "Regional Hub",
+      title: "Singapore Exchange (SGX)",
+      venues: ["SGX", "ASEAN Fixed Income"],
+      instruments: "ASEAN Dividend Equities · Investment-Grade Asian USD Bonds · REIT Benchmarks",
+      desc: "AAA-rated Asian wealth and fixed-income center supporting disciplined regional yield and capital diversification.",
+    },
+    sydney: {
+      region: "apac",
+      badge: "SYDNEY · AUSTRALIA",
+      status: "Developed APAC",
+      title: "Australian Securities Exchange (ASX)",
+      venues: ["ASX 200", "AUD Sovereign"],
+      instruments: "Developed-Market Dividend Equities · Commodity Leaders · Sovereign Debt",
+      desc: "Transparent common-law Asia-Pacific market offering income-oriented equities and natural-resource exposure.",
+    },
+  };
 
-    let currentScenario = "balanced";
-    let chartInView = false;
+  function initGlobalMarketMap() {
+    const panel = document.getElementById("marketMapPanel");
+    if (!panel) return;
 
-    const showTooltip = (barEl, item) => {
-      if (!tooltip) return;
-      document.getElementById("tooltipPhase").textContent = item.phase;
-      document.getElementById("tooltipBase").textContent = item.baseVal;
-      document.getElementById("tooltipBridge").textContent = item.bridgeVal;
+    const tabs = Array.from(panel.querySelectorAll(".map-filter-tabs [data-map-region]"));
+    const regionCards = Array.from(panel.querySelectorAll(".map-region-card[data-map-region]"));
+    const svgRegions = Array.from(panel.querySelectorAll(".map-region--interactive[data-region]"));
+    const svgHubs = Array.from(panel.querySelectorAll(".map-hub[data-hub]"));
 
-      const chartRect = barsRoot.getBoundingClientRect();
-      const barRect = barEl.getBoundingClientRect();
-      const relCenter = ((barRect.left + barRect.width / 2 - chartRect.left) / chartRect.width) * 100;
-      tooltip.style.left = `${clamp(relCenter, 16, 84)}%`;
-      tooltip.hidden = false;
+    const badgeEl = document.getElementById("mapInspectorBadge");
+    const statusEl = document.getElementById("mapInspectorStatus");
+    const titleEl = document.getElementById("mapInspectorTitle");
+    const venuesEl = document.getElementById("mapInspectorVenues");
+    const instrumentsEl = document.getElementById("mapInspectorInstruments");
+    const descEl = document.getElementById("mapInspectorDesc");
 
-      barsRoot.querySelectorAll(".cap-bar").forEach((b) => b.classList.toggle("is-highlighted", b === barEl));
+    let lockedRegion = "all";
+    let lockedHub = null;
+
+    const renderInspector = (info) => {
+      if (!info) return;
+      if (badgeEl) badgeEl.textContent = info.badge;
+      if (statusEl) statusEl.textContent = info.status;
+      if (titleEl) titleEl.textContent = info.title;
+      if (venuesEl) {
+        venuesEl.textContent = "";
+        info.venues.forEach((v) => {
+          const span = document.createElement("span");
+          span.textContent = v;
+          venuesEl.appendChild(span);
+        });
+      }
+      if (instrumentsEl) {
+        instrumentsEl.textContent = "";
+        const strong = document.createElement("strong");
+        strong.textContent = "Instruments: ";
+        instrumentsEl.append(strong, document.createTextNode(info.instruments));
+      }
+      if (descEl) descEl.textContent = info.desc;
     };
 
-    const renderScenario = (key) => {
-      currentScenario = key;
-      const data = SCENARIOS[key];
-      if (!data) return;
+    const applyVisualState = (regionKey, hubKey = null) => {
+      const effectiveRegion = regionKey || "all";
+      panel.dataset.activeRegion = effectiveRegion;
 
-      if (alertPill) alertPill.textContent = data.badge;
-      if (thresholdLine) thresholdLine.style.top = data.thresholdTop;
-
-      barsRoot.innerHTML = "";
-      data.bars.forEach((item, idx) => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "cap-bar";
-        btn.setAttribute("aria-label", `${item.phase}: Defensive Core ${item.baseVal}, Active Securities ${item.bridgeVal}`);
-        btn.innerHTML = `
-          <span class="cap-bar__stack">
-            <span class="cap-bar__bridge" data-h="${item.bridge}"></span>
-            <span class="cap-bar__base" data-h="${item.base}"></span>
-          </span>
-          <span class="cap-bar__label">${item.label}</span>
-        `;
-
-        btn.addEventListener("pointerenter", () => showTooltip(btn, item));
-        btn.addEventListener("focus", () => showTooltip(btn, item));
-        btn.addEventListener("click", () => showTooltip(btn, item));
-        barsRoot.appendChild(btn);
-
-        // Animate heights cleanly on next frame once chart is visible
-        const applyHeights = () => {
-          const bridgeEl = btn.querySelector(".cap-bar__bridge");
-          const baseEl = btn.querySelector(".cap-bar__base");
-          if (bridgeEl) bridgeEl.style.height = `${item.bridge}%`;
-          if (baseEl) baseEl.style.height = `${item.base}%`;
-        };
-
-        if (chartInView) {
-          setTimeout(applyHeights, idx * 55);
-        }
+      tabs.forEach((tab) => {
+        const active = tab.dataset.mapRegion === effectiveRegion;
+        tab.classList.toggle("is-active", active);
+        tab.setAttribute("aria-selected", String(active));
       });
 
-      // Highlight a standout year bar automatically
-      setTimeout(() => {
-        const bars = barsRoot.querySelectorAll(".cap-bar");
-        const focusIdx = key === "balanced" ? 4 : key === "growth" ? 5 : 4;
-        if (bars[focusIdx] && data.bars[focusIdx]) {
-          showTooltip(bars[focusIdx], data.bars[focusIdx]);
-        }
-      }, 520);
+      regionCards.forEach((card) => {
+        card.classList.toggle("is-active", card.dataset.mapRegion === effectiveRegion);
+      });
+
+      svgHubs.forEach((hub) => {
+        hub.classList.toggle("is-selected", Boolean(hubKey && hub.dataset.hub === hubKey));
+      });
+
+      if (hubKey && MARKET_HUBS[hubKey]) {
+        renderInspector(MARKET_HUBS[hubKey]);
+      } else {
+        renderInspector(MARKET_REGIONS[effectiveRegion] || MARKET_REGIONS.all);
+      }
+    };
+
+    const setRegion = (regionKey, lock = true) => {
+      if (lock) {
+        lockedRegion = regionKey;
+        lockedHub = null;
+      }
+      applyVisualState(regionKey, null);
+    };
+
+    const setHub = (hubKey, lock = true) => {
+      const hubInfo = MARKET_HUBS[hubKey];
+      if (!hubInfo) return;
+      if (lock) {
+        lockedRegion = hubInfo.region;
+        lockedHub = hubKey;
+      }
+      applyVisualState(hubInfo.region, hubKey);
+    };
+
+    const restoreLocked = () => {
+      applyVisualState(lockedRegion, lockedHub);
     };
 
     tabs.forEach((tab) => {
-      tab.addEventListener("click", () => {
-        tabs.forEach((t) => {
-          const active = t === tab;
-          t.classList.toggle("is-active", active);
-          t.setAttribute("aria-selected", String(active));
-        });
-        chartInView = true;
-        renderScenario(tab.dataset.scenario);
-      });
+      tab.addEventListener("click", () => setRegion(tab.dataset.mapRegion || "all", true));
     });
 
-    if ("IntersectionObserver" in window && !prefersReducedMotion) {
-      const obs = new IntersectionObserver(
-        (entries) => {
-          if (entries[0].isIntersecting) {
-            chartInView = true;
-            renderScenario(currentScenario);
-            obs.disconnect();
-          }
-        },
-        { threshold: 0.25 }
-      );
-      obs.observe(panel);
-    } else {
-      chartInView = true;
-      renderScenario(currentScenario);
-    }
+    regionCards.forEach((card) => {
+      const reg = card.dataset.mapRegion || "all";
+      card.addEventListener("click", () => {
+        const next = lockedRegion === reg && !lockedHub ? "all" : reg;
+        setRegion(next, true);
+      });
+      if (isFinePointer) {
+        card.addEventListener("pointerenter", () => setRegion(reg, false));
+        card.addEventListener("pointerleave", restoreLocked);
+      }
+    });
+
+    svgRegions.forEach((pathEl) => {
+      const reg = pathEl.dataset.region;
+      if (!reg) return;
+      pathEl.addEventListener("click", () => setRegion(reg, true));
+      pathEl.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          setRegion(reg, true);
+        }
+      });
+      if (isFinePointer) {
+        pathEl.addEventListener("pointerenter", () => setRegion(reg, false));
+        pathEl.addEventListener("pointerleave", restoreLocked);
+      }
+    });
+
+    svgHubs.forEach((hubEl) => {
+      const key = hubEl.dataset.hub;
+      if (!key) return;
+      hubEl.addEventListener("click", (e) => {
+        e.stopPropagation();
+        setHub(key, true);
+      });
+      hubEl.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          setHub(key, true);
+        }
+      });
+      if (isFinePointer) {
+        hubEl.addEventListener("pointerenter", () => setHub(key, false));
+        hubEl.addEventListener("pointerleave", restoreLocked);
+      }
+    });
+
+    applyVisualState("all", null);
   }
 
   /* ========================================================================
@@ -1235,13 +1362,192 @@
   }
 
   /* ========================================================================
+     10. FOOTER BRAND FILM (Responsive 16:9 Obsidian Desktop / 9:16 Mobile)
+     ======================================================================== */
+  function initFooterBrandFilm() {
+    const video = document.getElementById("footerBrandVideo");
+    const filmFigure = document.getElementById("footerBrandFilm");
+    if (!video || !filmFigure) return;
+
+    const playBtn = document.getElementById("filmPlayBtn");
+    const muteBtn = document.getElementById("filmMuteBtn");
+    const replayBtn = document.getElementById("filmReplayBtn");
+    const mobileMq = window.matchMedia("(max-width: 768px)");
+
+    let activeVariant = "";
+    let hasLoaded = false;
+    let inView = false;
+    let userPaused = prefersReducedMotion;
+    let loopTimer = null;
+
+    function syncPlayUI() {
+      if (!playBtn) return;
+      const isPaused = video.paused;
+      playBtn.classList.toggle("is-paused", isPaused);
+      playBtn.setAttribute("aria-pressed", String(isPaused));
+      playBtn.setAttribute("aria-label", isPaused ? "Play brand film" : "Pause brand film");
+      const label = playBtn.querySelector(".footer-film__btn-label");
+      if (label) label.textContent = isPaused ? "Play" : "Pause";
+    }
+
+    function syncMuteUI() {
+      if (!muteBtn) return;
+      const isUnmuted = !video.muted;
+      muteBtn.classList.toggle("is-unmuted", isUnmuted);
+      muteBtn.classList.toggle("is-active", isUnmuted);
+      muteBtn.setAttribute("aria-pressed", String(isUnmuted));
+      muteBtn.setAttribute("aria-label", isUnmuted ? "Mute brand film sound" : "Enable brand film sound");
+      const label = muteBtn.querySelector(".footer-film__btn-label");
+      if (label) label.textContent = isUnmuted ? "Sound On" : "Sound";
+    }
+
+    function applyResponsiveSource(loadNow) {
+      const nextVariant = mobileMq.matches ? "mobile" : "desktop";
+      const nextPoster = nextVariant === "mobile" ? video.dataset.posterMobile : video.dataset.posterDesktop;
+      const nextSrc = nextVariant === "mobile" ? video.dataset.srcMobile : video.dataset.srcDesktop;
+
+      if (nextPoster && video.getAttribute("poster") !== nextPoster) {
+        video.setAttribute("poster", nextPoster);
+      }
+
+      if (!loadNow) return;
+
+      if (activeVariant !== nextVariant || !hasLoaded) {
+        const wasPlaying = !video.paused && !video.ended;
+        activeVariant = nextVariant;
+        hasLoaded = true;
+        if (nextSrc && video.getAttribute("src") !== nextSrc) {
+          video.setAttribute("src", nextSrc);
+          video.load();
+        }
+        if ((inView && !userPaused) || wasPlaying) {
+          video.play().catch(() => {});
+        }
+      }
+    }
+
+    // Set matching poster immediately so zero visual flash occurs before lazy load
+    applyResponsiveSource(false);
+
+    // Lazy-attach video src right before scrolling into the footer
+    if ("IntersectionObserver" in window) {
+      const loadObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              applyResponsiveSource(true);
+              loadObserver.disconnect();
+            }
+          });
+        },
+        { rootMargin: "360px 0px", threshold: 0.01 }
+      );
+      loadObserver.observe(filmFigure);
+
+      // Autoplay when visible, pause gracefully when scrolled off-screen
+      const playObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            inView = entry.isIntersecting;
+            if (inView) {
+              applyResponsiveSource(true);
+              if (!userPaused) {
+                clearTimeout(loopTimer);
+                if (video.ended) video.currentTime = 0;
+                video.play().catch(() => {});
+              }
+            } else {
+              clearTimeout(loopTimer);
+              if (!video.paused) video.pause();
+            }
+          });
+        },
+        { threshold: 0.3 }
+      );
+      playObserver.observe(filmFigure);
+    } else {
+      applyResponsiveSource(true);
+    }
+
+    // Refined 2.2s hero lockup hold before replaying cleanly
+    video.addEventListener("ended", () => {
+      syncPlayUI();
+      if (!inView || userPaused) return;
+      clearTimeout(loopTimer);
+      loopTimer = setTimeout(() => {
+        if (!inView || userPaused) return;
+        video.currentTime = 0;
+        video.play().catch(() => {});
+      }, 2200);
+    });
+
+    video.addEventListener("play", syncPlayUI);
+    video.addEventListener("pause", syncPlayUI);
+
+    if (playBtn) {
+      playBtn.addEventListener("click", () => {
+        clearTimeout(loopTimer);
+        applyResponsiveSource(true);
+        if (video.paused || video.ended) {
+          userPaused = false;
+          if (video.ended) video.currentTime = 0;
+          video.play().catch(() => {});
+        } else {
+          userPaused = true;
+          video.pause();
+        }
+        syncPlayUI();
+      });
+    }
+
+    if (muteBtn) {
+      muteBtn.addEventListener("click", () => {
+        clearTimeout(loopTimer);
+        applyResponsiveSource(true);
+        video.muted = !video.muted;
+        if (!video.muted) {
+          userPaused = false;
+          // If unmuting near the end of the reveal, replay from 0:00 so full SFX plays in sync
+          if (video.ended || video.currentTime > 4.2) {
+            video.currentTime = 0;
+          }
+          video.play().catch(() => {});
+        }
+        syncMuteUI();
+      });
+    }
+
+    if (replayBtn) {
+      replayBtn.addEventListener("click", () => {
+        clearTimeout(loopTimer);
+        applyResponsiveSource(true);
+        userPaused = false;
+        video.currentTime = 0;
+        video.play().catch(() => {});
+        syncPlayUI();
+      });
+    }
+
+    // Swap cleanly between 16:9 and 9:16 if viewport crosses the mobile breakpoint
+    const handleMediaChange = () => applyResponsiveSource(hasLoaded);
+    if (typeof mobileMq.addEventListener === "function") {
+      mobileMq.addEventListener("change", handleMediaChange);
+    } else if (typeof mobileMq.addListener === "function") {
+      mobileMq.addListener(handleMediaChange);
+    }
+
+    syncPlayUI();
+    syncMuteUI();
+  }
+
+  /* ========================================================================
      BOOTSTRAP
      ======================================================================== */
   initScrubHeadlines();
   initMagneticTargets();
   initMobileMenu();
   initIntersectionReveals();
-  initCapacityChart();
+  initGlobalMarketMap();
   initObsidianStage();
   initEcosystemHub();
   initCapabilitiesRail();
@@ -1249,6 +1555,7 @@
   initNicosiaClock();
   initFaqAccordion();
   initFormsAndUtilities();
+  initFooterBrandFilm();
 
   updateHeaderAndProgress();
   updateScrubHeadlines();
