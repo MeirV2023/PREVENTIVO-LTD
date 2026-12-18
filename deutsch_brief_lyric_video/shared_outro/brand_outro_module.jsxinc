@@ -1,0 +1,531 @@
+/* ============================================================================
+   SHARED BRAND OUTRO MODULE ("Mit Deutsch ein Profi - abonnier!")
+   Reusable ES3 ExtendScript module for Adobe After Effects 2024.
+   Creates precomp PRE_Brand_Outro_CTA (1080x1920, 30fps, 12.0s) synced to
+   brand_outro_abonnier_48k.wav (120.0 BPM, t0 = 0.125s).
+   ============================================================================ */
+
+function buildBrandOutroComp(fPrecomp, W, H, FPS) {
+    var OUTRO_DUR = 12.0;
+
+    function hexRGB(hex) {
+        hex = hex.replace("#", "");
+        return [
+            parseInt(hex.substring(0, 2), 16) / 255.0,
+            parseInt(hex.substring(2, 4), 16) / 255.0,
+            parseInt(hex.substring(4, 6), 16) / 255.0
+        ];
+    }
+
+    function easeKey(prop, idx, inInf, outInf) {
+        var eIn  = new KeyframeEase(0, Math.max(0.1, Math.min(100, inInf)));
+        var eOut = new KeyframeEase(0, Math.max(0.1, Math.min(100, outInf)));
+        var pvt  = prop.propertyValueType;
+        var dim  = (pvt === PropertyValueType.ThreeD) ? 3 : (pvt === PropertyValueType.TwoD ? 2 : 1);
+        var aIn  = [], aOut = [];
+        for (var i = 0; i < dim; i++) { aIn.push(eIn); aOut.push(eOut); }
+        prop.setTemporalEaseAtKey(idx, aIn, aOut);
+    }
+
+    function mkRect(comp, name, w, h, r, fillCol, strokeCol, strokeW) {
+        var lyr = comp.layers.addShape();
+        lyr.name = name;
+        var grp = lyr.property("Contents").addProperty("ADBE Vector Group");
+        var rc = grp.property("Contents").addProperty("ADBE Vector Shape - Rect");
+        rc.property("Size").setValue([w, h]);
+        if (r > 0) rc.property("Roundness").setValue(r);
+        if (fillCol) {
+            var fl = grp.property("Contents").addProperty("ADBE Vector Graphic - Fill");
+            fl.property("Color").setValue(fillCol);
+        }
+        if (strokeCol && strokeW > 0) {
+            var st = grp.property("Contents").addProperty("ADBE Vector Graphic - Stroke");
+            st.property("Color").setValue(strokeCol);
+            st.property("Stroke Width").setValue(strokeW);
+        }
+        return lyr;
+    }
+
+    function mkCircle(comp, name, d, fillCol, strokeCol, strokeW) {
+        var lyr = comp.layers.addShape();
+        lyr.name = name;
+        var grp = lyr.property("Contents").addProperty("ADBE Vector Group");
+        var el = grp.property("Contents").addProperty("ADBE Vector Shape - Ellipse");
+        el.property("Size").setValue([d, d]);
+        if (fillCol) {
+            var fl = grp.property("Contents").addProperty("ADBE Vector Graphic - Fill");
+            fl.property("Color").setValue(fillCol);
+        }
+        if (strokeCol && strokeW > 0) {
+            var st = grp.property("Contents").addProperty("ADBE Vector Graphic - Stroke");
+            st.property("Color").setValue(strokeCol);
+            st.property("Stroke Width").setValue(strokeW);
+        }
+        return lyr;
+    }
+
+    var C = {
+        bgCenter:   hexRGB("#18253D"),
+        bgEdge:     hexRGB("#080C14"),
+        cardDark:   hexRGB("#121C2E"),
+        cardBorder: hexRGB("#2B3B58"),
+        glassBg:    hexRGB("#1A263C"),
+        flagBlack:  hexRGB("#1E293B"),
+        flagRed:    hexRGB("#EF4444"),
+        flagGold:   hexRGB("#FACC15"),
+        subRed:     hexRGB("#DC2626"),
+        subRedHi:   hexRGB("#FCA5A5"),
+        rose:       hexRGB("#F43F5E"),
+        roseLight:  hexRGB("#FDA4AF"),
+        amber:      hexRGB("#F59E0B"),
+        goldBright: hexRGB("#FDE047"),
+        goldSoft:   hexRGB("#FDE68A"),
+        white:      hexRGB("#FFFFFF"),
+        slateLight: hexRGB("#E2E8F0"),
+        slateMuted: hexRGB("#94A3B8"),
+        inkDark:    hexRGB("#0F172A")
+    };
+
+    var comp = app.project.items.addComp("PRE_Brand_Outro_CTA", W, H, 1.0, OUTRO_DUR, FPS);
+    comp.parentFolder = fPrecomp;
+
+    // 1. Deep Studio Radial Background
+    var bg = comp.layers.addSolid(C.bgEdge, "OUTRO_BG", W, H, 1.0, OUTRO_DUR);
+    var ramp = bg.property("Effects").addProperty("ADBE Ramp");
+    ramp.property("Ramp Shape").setValue(2);
+    ramp.property("Start of Ramp").setValue([W * 0.5, H * 0.42]);
+    ramp.property("End of Ramp").setValue([W * 0.5, H * 1.05]);
+    ramp.property("Start Color").setValue([C.bgCenter[0], C.bgCenter[1], C.bgCenter[2], 1]);
+    ramp.property("End Color").setValue([C.bgEdge[0], C.bgEdge[1], C.bgEdge[2], 1]);
+
+    // Subtle Beat-Pulsing Ambient Rings behind Hero Card (120.0 BPM, t0=0.125s)
+    var ring1 = mkCircle(comp, "OUTRO_Pulse_Ring_1", 720, null, C.flagGold, 2);
+    ring1.property("Position").setValue([W / 2, 790]);
+    ring1.property("Opacity").setValue(12);
+    ring1.property("Scale").expression =
+        "var b = (time - 0.125) * 2.0; var p = Math.pow(Math.max(0, Math.cos(b * Math.PI)), 4); var s = 98 + p * 7; [s, s];";
+
+    var ring2 = mkCircle(comp, "OUTRO_Pulse_Ring_2", 960, null, C.flagRed, 1.5);
+    ring2.property("Position").setValue([W / 2, 790]);
+    ring2.property("Opacity").setValue(10);
+    ring2.property("Scale").expression =
+        "var b = (time - 0.125) * 2.0 + 0.5; var p = Math.pow(Math.max(0, Math.cos(b * Math.PI)), 4); var s = 97 + p * 8; [s, s];";
+
+    // 2. Top Brand Tricolor Bar + Eyebrow Kicker
+    var topFlagY = 128;
+    var tf1 = mkRect(comp, "OUTRO_Flag_Black", 64, 10, 5, C.flagBlack, C.cardBorder, 1);
+    tf1.property("Position").setValue([W / 2 - 74, topFlagY]);
+    var tf2 = mkRect(comp, "OUTRO_Flag_Red", 64, 10, 5, C.flagRed, null, 0);
+    tf2.property("Position").setValue([W / 2, topFlagY]);
+    var tf3 = mkRect(comp, "OUTRO_Flag_Gold", 64, 10, 5, C.flagGold, null, 0);
+    tf3.property("Position").setValue([W / 2 + 74, topFlagY]);
+
+    var eyeTxt = comp.layers.addText("DEUTSCH B1 / B2  \u00b7  LERNEN MIT MUSIK");
+    eyeTxt.name = "OUTRO_Eyebrow";
+    var tdEye = eyeTxt.property("Source Text").value;
+    tdEye.font = "CascadiaMono-Roman";
+    tdEye.fontSize = 21;
+    tdEye.fillColor = C.slateMuted;
+    tdEye.tracking = 110;
+    tdEye.justification = ParagraphJustification.CENTER_JUSTIFY;
+    eyeTxt.property("Source Text").setValue(tdEye);
+    eyeTxt.property("Position").setValue([W / 2, 186]);
+
+    // 3. Synchronized Kinetic Lyrics: "Du bist genial," (0.15..1.95s) & "vergiss das nie!" (2.00..3.70s)
+    var l1 = comp.layers.addText("Du bist genial,");
+    l1.name = "OUTRO_Lyric_1";
+    var tdL1 = l1.property("Source Text").value;
+    tdL1.font = "SegoeUIBlack";
+    tdL1.fontSize = 68;
+    tdL1.fillColor = C.white;
+    tdL1.tracking = -12;
+    tdL1.justification = ParagraphJustification.CENTER_JUSTIFY;
+    l1.property("Source Text").setValue(tdL1);
+    l1.property("Position").setValue([W / 2, 345]);
+
+    var l1Op = l1.property("Opacity");
+    l1Op.setValueAtTime(0, 0);
+    l1Op.setValueAtTime(0.15, 100);
+    var l1Sc = l1.property("Scale");
+    l1Sc.setValueAtTime(0.05, [86, 86]);
+    l1Sc.setValueAtTime(0.32, [104, 104]);
+    l1Sc.setValueAtTime(0.55, [100, 100]);
+    easeKey(l1Sc, 1, 40, 80); easeKey(l1Sc, 2, 70, 70); easeKey(l1Sc, 3, 75, 40);
+
+    // Animated gold underline sweep for "Du bist genial,"
+    var ul1 = mkRect(comp, "OUTRO_UL_1", 520, 8, 4, C.flagGold, null, 0);
+    ul1.property("Anchor Point").setValue([-260, 0]);
+    ul1.property("Position").setValue([W / 2 - 260, 368]);
+    var ul1Sc = ul1.property("Scale");
+    ul1Sc.setValueAtTime(0.15, [0, 100]);
+    ul1Sc.setValueAtTime(1.90, [100, 100]);
+    easeKey(ul1Sc, 1, 20, 40); easeKey(ul1Sc, 2, 40, 20);
+
+    var l2 = comp.layers.addText("vergiss das nie!");
+    l2.name = "OUTRO_Lyric_2";
+    var tdL2 = l2.property("Source Text").value;
+    tdL2.font = "SegoeUIBlack";
+    tdL2.fontSize = 64;
+    tdL2.fillColor = C.goldBright;
+    tdL2.tracking = -10;
+    tdL2.justification = ParagraphJustification.CENTER_JUSTIFY;
+    l2.property("Source Text").setValue(tdL2);
+    l2.property("Position").setValue([W / 2, 466]);
+
+    var l2Op = l2.property("Opacity");
+    l2Op.setValueAtTime(0, 0);
+    l2Op.setValueAtTime(1.85, 0);
+    l2Op.setValueAtTime(2.05, 100);
+    var l2Sc = l2.property("Scale");
+    l2Sc.setValueAtTime(1.90, [84, 84]);
+    l2Sc.setValueAtTime(2.20, [106, 106]);
+    l2Sc.setValueAtTime(2.45, [100, 100]);
+    easeKey(l2Sc, 1, 40, 80); easeKey(l2Sc, 2, 70, 70); easeKey(l2Sc, 3, 75, 40);
+
+    var ul2 = mkRect(comp, "OUTRO_UL_2", 540, 8, 4, C.flagRed, null, 0);
+    ul2.property("Anchor Point").setValue([-270, 0]);
+    ul2.property("Position").setValue([W / 2 - 270, 488]);
+    var ul2Sc = ul2.property("Scale");
+    ul2Sc.setValueAtTime(2.00, [0, 100]);
+    ul2Sc.setValueAtTime(3.65, [100, 100]);
+    easeKey(ul2Sc, 1, 20, 40); easeKey(ul2Sc, 2, 40, 20);
+
+    // 4. Hero Brand Lockup Card ("Mit Deutsch ein Profi - ABONNIER!")
+    var heroCard = mkRect(comp, "OUTRO_Hero_Card", 920, 355, 34, C.cardDark, C.cardBorder, 2.5);
+    heroCard.property("Position").setValue([W / 2, 765]);
+    var hDs = heroCard.property("Effects").addProperty("ADBE Drop Shadow");
+    hDs.property("Opacity").setValue(110);
+    hDs.property("Direction").setValue(180);
+    hDs.property("Distance").setValue(18);
+    hDs.property("Softness").setValue(46);
+
+    var hcOp = heroCard.property("Opacity");
+    hcOp.setValueAtTime(3.65, 0);
+    hcOp.setValueAtTime(4.00, 100);
+    var hcSc = heroCard.property("Scale");
+    hcSc.setValueAtTime(3.65, [90, 90]);
+    hcSc.setValueAtTime(4.08, [102, 102]);
+    hcSc.setValueAtTime(4.35, [100, 100]);
+    easeKey(hcSc, 1, 40, 80); easeKey(hcSc, 2, 70, 70); easeKey(hcSc, 3, 70, 40);
+
+    // Gold top accent stripe inside Hero Card
+    var hcStripe = mkRect(comp, "OUTRO_Hero_Stripe", 840, 6, 3, C.flagGold, null, 0);
+    hcStripe.property("Position").setValue([W / 2, 608]);
+    hcStripe.property("Opacity").setValueAtTime(3.85, 0);
+    hcStripe.property("Opacity").setValueAtTime(4.10, 100);
+
+    // "Mit Deutsch ein Profi -" (4.05..6.10s)
+    var l3 = comp.layers.addText("Mit Deutsch ein Profi \u2013");
+    l3.name = "OUTRO_Lyric_3";
+    var tdL3 = l3.property("Source Text").value;
+    tdL3.font = "SegoeUIBlack";
+    tdL3.fontSize = 56;
+    tdL3.fillColor = C.white;
+    tdL3.tracking = -10;
+    tdL3.justification = ParagraphJustification.CENTER_JUSTIFY;
+    l3.property("Source Text").setValue(tdL3);
+    l3.property("Position").setValue([W / 2, 718]);
+    l3.property("Opacity").setValueAtTime(3.90, 0);
+    l3.property("Opacity").setValueAtTime(4.10, 100);
+    var l3Sc = l3.property("Scale");
+    l3Sc.setValueAtTime(3.95, [88, 88]);
+    l3Sc.setValueAtTime(4.25, [104, 104]);
+    l3Sc.setValueAtTime(4.55, [100, 100]);
+    easeKey(l3Sc, 1, 40, 80); easeKey(l3Sc, 2, 70, 70); easeKey(l3Sc, 3, 70, 40);
+
+    // Highlight sweep pill behind "ABONNIER!" (6.10..8.30s)
+    var abPill = mkRect(comp, "OUTRO_Abonnier_Glow", 620, 118, 22, C.flagGold, null, 0);
+    abPill.property("Anchor Point").setValue([-310, 0]);
+    abPill.property("Position").setValue([W / 2 - 310, 838]);
+    abPill.property("Opacity").setValueAtTime(6.00, 0);
+    abPill.property("Opacity").setValueAtTime(6.12, 100);
+    var abSc = abPill.property("Scale");
+    abSc.setValueAtTime(6.05, [0, 100]);
+    abSc.setValueAtTime(7.15, [100, 100]);
+    easeKey(abSc, 1, 20, 75); easeKey(abSc, 2, 75, 20);
+
+    // "ABONNIER!" huge punch word in crisp dark ink on glowing gold sweep!
+    var l4 = comp.layers.addText("ABONNIER!");
+    l4.name = "OUTRO_Lyric_4_ABONNIER";
+    var tdL4 = l4.property("Source Text").value;
+    tdL4.font = "SegoeUIBlack";
+    tdL4.fontSize = 84;
+    tdL4.fillColor = C.inkDark;
+    tdL4.tracking = 20;
+    tdL4.justification = ParagraphJustification.CENTER_JUSTIFY;
+    l4.property("Source Text").setValue(tdL4);
+    l4.property("Position").setValue([W / 2, 868]);
+    l4.property("Opacity").setValueAtTime(6.00, 0);
+    l4.property("Opacity").setValueAtTime(6.15, 100);
+    var l4Sc = l4.property("Scale");
+    l4Sc.setValueAtTime(6.05, [76, 76]);
+    l4Sc.setValueAtTime(6.32, [112, 112]);
+    l4Sc.setValueAtTime(6.60, [100, 100]);
+    l4Sc.setValueAtTime(10.90, [100, 100]);
+    l4Sc.setValueAtTime(11.08, [109, 109]);
+    l4Sc.setValueAtTime(11.35, [100, 100]);
+    easeKey(l4Sc, 1, 40, 85); easeKey(l4Sc, 2, 70, 70); easeKey(l4Sc, 3, 75, 40);
+    easeKey(l4Sc, 4, 40, 80); easeKey(l4Sc, 5, 70, 70); easeKey(l4Sc, 6, 75, 40);
+
+    // 5. HERO ANIMATED SUBSCRIBE CTA BUTTON ("ABONNIEREN" + Play Triangle + Ringing Bell!)
+    var subRig = comp.layers.addNull();
+    subRig.name = "CTA_Subscribe_Rig";
+    subRig.property("Position").setValue([W / 2, 1105]);
+
+    var subBtn = mkRect(comp, "CTA_Sub_BG", 820, 134, 67, C.subRed, C.subRedHi, 3);
+    subBtn.parent = subRig;
+    subBtn.property("Position").setValue([0, 0]);
+    var subDs = subBtn.property("Effects").addProperty("ADBE Drop Shadow");
+    subDs.property("Opacity").setValue(95);
+    subDs.property("Direction").setValue(180);
+    subDs.property("Distance").setValue(14);
+    subDs.property("Softness").setValue(36);
+
+    // Left Play Icon Circle + Red Triangle
+    var playCirc = mkCircle(comp, "CTA_Sub_PlayCirc", 74, C.white, null, 0);
+    playCirc.parent = subRig;
+    playCirc.property("Position").setValue([-320, 0]);
+
+    var playTri = comp.layers.addShape();
+    playTri.name = "CTA_Sub_PlayTri";
+    var ptGrp = playTri.property("Contents").addProperty("ADBE Vector Group");
+    var ptPath = ptGrp.property("Contents").addProperty("ADBE Vector Shape - Group");
+    var triS = new Shape();
+    triS.vertices = [[-12, -16], [18, 0], [-12, 16]];
+    triS.closed = true;
+    ptPath.property("Path").setValue(triS);
+    var ptFill = ptGrp.property("Contents").addProperty("ADBE Vector Graphic - Fill");
+    ptFill.property("Color").setValue(C.subRed);
+    playTri.parent = subRig;
+    playTri.property("Position").setValue([-316, 0]);
+
+    // Subscribe Button Text
+    var subTxt = comp.layers.addText("JETZT ABONNIEREN");
+    subTxt.name = "CTA_Sub_Text";
+    var tdSub = subTxt.property("Source Text").value;
+    tdSub.font = "SegoeUIBlack";
+    tdSub.fontSize = 42;
+    tdSub.fillColor = C.white;
+    tdSub.tracking = 30;
+    tdSub.justification = ParagraphJustification.CENTER_JUSTIFY;
+    subTxt.property("Source Text").setValue(tdSub);
+    subTxt.parent = subRig;
+    subTxt.property("Position").setValue([0, 15]);
+
+    // Right Custom Vector Bell Icon (rocks & rings on "abonnier!" & final beat!)
+    var bellLyr = comp.layers.addShape();
+    bellLyr.name = "CTA_Sub_Bell";
+    var bGrp = bellLyr.property("Contents").addProperty("ADBE Vector Group");
+    var bPath = bGrp.property("Contents").addProperty("ADBE Vector Shape - Group");
+    var bShp = new Shape();
+    bShp.vertices = [[0, -24], [18, -14], [22, 12], [28, 18], [-28, 18], [-22, 12], [-18, -14]];
+    bShp.closed = true;
+    bPath.property("Path").setValue(bShp);
+    var bFill = bGrp.property("Contents").addProperty("ADBE Vector Graphic - Fill");
+    bFill.property("Color").setValue(C.goldBright);
+    var bClapGrp = bellLyr.property("Contents").addProperty("ADBE Vector Group");
+    var bClap = bClapGrp.property("Contents").addProperty("ADBE Vector Shape - Ellipse");
+    bClap.property("Size").setValue([14, 14]);
+    bClap.property("Position").setValue([0, 24]);
+    var bClapF = bClapGrp.property("Contents").addProperty("ADBE Vector Graphic - Fill");
+    bClapF.property("Color").setValue(C.goldBright);
+    bellLyr.parent = subRig;
+    bellLyr.property("Position").setValue([320, -4]);
+
+    // Bell ringing animation right on "abonnier!" (6.2..7.4s) & final chord (11.0..11.8s)
+    var bRot = bellLyr.property("Rotation");
+    bRot.setValueAtTime(6.10, 0);
+    bRot.setValueAtTime(6.28, 22);
+    bRot.setValueAtTime(6.46, -20);
+    bRot.setValueAtTime(6.64, 16);
+    bRot.setValueAtTime(6.82, -12);
+    bRot.setValueAtTime(7.00, 6);
+    bRot.setValueAtTime(7.18, 0);
+    bRot.setValueAtTime(10.95, 0);
+    bRot.setValueAtTime(11.10, 20);
+    bRot.setValueAtTime(11.28, -16);
+    bRot.setValueAtTime(11.48, 8);
+    bRot.setValueAtTime(11.68, 0);
+
+    // Pop & Beat-Bounce on Subscribe Button Rig
+    var subSc = subRig.property("Scale");
+    subSc.setValueAtTime(5.80, [0, 0]);
+    subSc.setValueAtTime(6.15, [109, 109]);
+    subSc.setValueAtTime(6.45, [100, 100]);
+    subSc.setValueAtTime(8.48, [100, 100]);
+    subSc.setValueAtTime(8.62, [106, 106]);
+    subSc.setValueAtTime(8.85, [100, 100]);
+    subSc.setValueAtTime(10.88, [100, 100]);
+    subSc.setValueAtTime(11.05, [108, 108]);
+    subSc.setValueAtTime(11.35, [100, 100]);
+    easeKey(subSc, 1, 30, 85); easeKey(subSc, 2, 70, 70); easeKey(subSc, 3, 75, 40);
+
+    // 6. SECONDARY ROW: "GEFÄLLT MIR" (Heart) + "SPEICHERN" (Bookmark)
+    // Left Pill: LIKE
+    var likeRig = comp.layers.addNull();
+    likeRig.name = "CTA_Like_Rig";
+    likeRig.property("Position").setValue([W / 2 - 210, 1300]);
+
+    var likeBg = mkRect(comp, "CTA_Like_BG", 392, 126, 28, C.glassBg, C.rose, 2.5);
+    likeBg.parent = likeRig;
+    likeBg.property("Position").setValue([0, 0]);
+
+    // Custom crisp 4-vertex symmetric cubic bezier Heart icon
+    var heartLyr = comp.layers.addShape();
+    heartLyr.name = "CTA_Like_Heart";
+    var hGrp = heartLyr.property("Contents").addProperty("ADBE Vector Group");
+    var hPath = hGrp.property("Contents").addProperty("ADBE Vector Shape - Group");
+    var hShp = new Shape();
+    hShp.vertices    = [[0, -10], [24, -10], [0, 22], [-24, -10]];
+    hShp.inTangents  = [[-4, -12], [0, -14], [10, -4], [0, 14]];
+    hShp.outTangents = [[4, -12], [0, 14], [-10, -4], [0, -14]];
+    hShp.closed = true;
+    hPath.property("Path").setValue(hShp);
+    var hFill = hGrp.property("Contents").addProperty("ADBE Vector Graphic - Fill");
+    hFill.property("Color").setValue(C.rose);
+    heartLyr.parent = likeRig;
+    heartLyr.property("Position").setValue([-134, 0]);
+
+    var likeT1 = comp.layers.addText("GEF\u00c4LLT MIR");
+    likeT1.name = "CTA_Like_Title";
+    var tdLT1 = likeT1.property("Source Text").value;
+    tdLT1.font = "SegoeUIBlack";
+    tdLT1.fontSize = 29;
+    tdLT1.fillColor = C.white;
+    tdLT1.tracking = 10;
+    tdLT1.justification = ParagraphJustification.LEFT_JUSTIFY;
+    likeT1.property("Source Text").setValue(tdLT1);
+    likeT1.parent = likeRig;
+    likeT1.property("Position").setValue([-82, -2]);
+
+    var likeT2 = comp.layers.addText("LIKE DA LASSEN");
+    likeT2.name = "CTA_Like_Sub";
+    var tdLT2 = likeT2.property("Source Text").value;
+    tdLT2.font = "CascadiaMono-Roman";
+    tdLT2.fontSize = 15;
+    tdLT2.fillColor = C.roseLight;
+    tdLT2.tracking = 55;
+    tdLT2.justification = ParagraphJustification.LEFT_JUSTIFY;
+    likeT2.property("Source Text").setValue(tdLT2);
+    likeT2.parent = likeRig;
+    likeT2.property("Position").setValue([-82, 26]);
+
+    var lkSc = likeRig.property("Scale");
+    lkSc.setValueAtTime(6.60, [0, 0]);
+    lkSc.setValueAtTime(6.95, [108, 108]);
+    lkSc.setValueAtTime(7.22, [100, 100]);
+    lkSc.setValueAtTime(9.05, [100, 100]);
+    lkSc.setValueAtTime(9.22, [109, 109]);
+    lkSc.setValueAtTime(9.48, [100, 100]);
+    easeKey(lkSc, 1, 30, 85); easeKey(lkSc, 2, 70, 70); easeKey(lkSc, 3, 75, 40);
+
+    // Right Pill: SAVE / SPEICHERN
+    var saveRig = comp.layers.addNull();
+    saveRig.name = "CTA_Save_Rig";
+    saveRig.property("Position").setValue([W / 2 + 210, 1300]);
+
+    var saveBg = mkRect(comp, "CTA_Save_BG", 392, 126, 28, C.glassBg, C.amber, 2.5);
+    saveBg.parent = saveRig;
+    saveBg.property("Position").setValue([0, 0]);
+
+    // Custom crisp vector Bookmark Ribbon icon
+    var bmLyr = comp.layers.addShape();
+    bmLyr.name = "CTA_Save_Bookmark";
+    var bmGrp = bmLyr.property("Contents").addProperty("ADBE Vector Group");
+    var bmPath = bmGrp.property("Contents").addProperty("ADBE Vector Shape - Group");
+    var bmShp = new Shape();
+    bmShp.vertices = [[-16, -22], [16, -22], [16, 22], [0, 10], [-16, 22]];
+    bmShp.closed = true;
+    bmPath.property("Path").setValue(bmShp);
+    var bmFill = bmGrp.property("Contents").addProperty("ADBE Vector Graphic - Fill");
+    bmFill.property("Color").setValue(C.flagGold);
+    bmLyr.parent = saveRig;
+    bmLyr.property("Position").setValue([-132, 0]);
+
+    var saveT1 = comp.layers.addText("SPEICHERN");
+    saveT1.name = "CTA_Save_Title";
+    var tdST1 = saveT1.property("Source Text").value;
+    tdST1.font = "SegoeUIBlack";
+    tdST1.fontSize = 29;
+    tdST1.fillColor = C.white;
+    tdST1.tracking = 10;
+    tdST1.justification = ParagraphJustification.LEFT_JUSTIFY;
+    saveT1.property("Source Text").setValue(tdST1);
+    saveT1.parent = saveRig;
+    saveT1.property("Position").setValue([-86, -2]);
+
+    var saveT2 = comp.layers.addText("F\u00dcR DIE PR\u00dcFUNG");
+    saveT2.name = "CTA_Save_Sub";
+    var tdST2 = saveT2.property("Source Text").value;
+    tdST2.font = "CascadiaMono-Roman";
+    tdST2.fontSize = 15;
+    tdST2.fillColor = C.goldSoft;
+    tdST2.tracking = 45;
+    tdST2.justification = ParagraphJustification.LEFT_JUSTIFY;
+    saveT2.property("Source Text").setValue(tdST2);
+    saveT2.parent = saveRig;
+    saveT2.property("Position").setValue([-86, 26]);
+
+    var svSc = saveRig.property("Scale");
+    svSc.setValueAtTime(6.95, [0, 0]);
+    svSc.setValueAtTime(7.30, [108, 108]);
+    svSc.setValueAtTime(7.58, [100, 100]);
+    svSc.setValueAtTime(9.65, [100, 100]);
+    svSc.setValueAtTime(9.82, [109, 109]);
+    svSc.setValueAtTime(10.08, [100, 100]);
+    easeKey(svSc, 1, 30, 85); easeKey(svSc, 2, 70, 70); easeKey(svSc, 3, 75, 40);
+
+    // 7. Bottom Motivation Strip + 12-Bar German Tricolor Equalizer (120.0 BPM!)
+    var motBg = mkRect(comp, "OUTRO_Mot_Pill", 820, 68, 18, C.cardDark, C.cardBorder, 1.8);
+    motBg.property("Position").setValue([W / 2, 1488]);
+    motBg.property("Opacity").setValueAtTime(7.30, 0);
+    motBg.property("Opacity").setValueAtTime(7.70, 100);
+
+    var motTxt = comp.layers.addText("NEUE DEUTSCH-SONGS JEDE WOCHE  \u00b7  GLOCKE AN");
+    motTxt.name = "OUTRO_Mot_Txt";
+    var tdM = motTxt.property("Source Text").value;
+    tdM.font = "CascadiaMono-Roman";
+    tdM.fontSize = 19;
+    tdM.fillColor = C.slateLight;
+    tdM.tracking = 65;
+    tdM.justification = ParagraphJustification.CENTER_JUSTIFY;
+    motTxt.property("Source Text").setValue(tdM);
+    motTxt.property("Position").setValue([W / 2, 1495]);
+    motTxt.property("Opacity").setValueAtTime(7.30, 0);
+    motTxt.property("Opacity").setValueAtTime(7.70, 100);
+
+    // 12-bar German Tricolor Outro Equalizer (y = 1665)
+    var eqColors = [
+        C.slateLight, C.slateLight, C.slateLight, C.slateLight,
+        C.flagRed, C.flagRed, C.flagRed, C.flagRed,
+        C.flagGold, C.flagGold, C.flagGold, C.flagGold
+    ];
+    var eqStartX = W / 2 - (11 * 26) / 2;
+    for (var b = 0; b < 12; b++) {
+        var bar = mkRect(comp, "OUTRO_EQ_" + (b + 1), 13, 62, 6, eqColors[b], null, 0);
+        bar.property("Anchor Point").setValue([0, 31]);
+        bar.property("Position").setValue([eqStartX + b * 26, 1665]);
+        var ph = (b * 0.55).toFixed(2);
+        var fm = (b % 2 === 0 ? 1.0 : 2.0).toFixed(1);
+        bar.property("Scale").expression =
+            "var active = (time > 0.10 && time < 11.45) ? 1 : 0.14; " +
+            "var beat = (time - 0.125) * 2.0 * " + fm + "; " +
+            "var v = 22 + active * (40 * Math.abs(Math.sin(beat * Math.PI + " + ph + ")) + 38 * Math.pow(Math.max(0, Math.cos((time - 0.125) * 2.0 * Math.PI)), 4)); " +
+            "[100, Math.min(100, v)];";
+    }
+
+    // 8. Clean Footer Signature
+    var ftTxt = comp.layers.addText("MIT DEUTSCH EIN PROFI  \u00b7  B1 / B2 BRIEF-SERIE");
+    ftTxt.name = "OUTRO_Footer";
+    var tdFt = ftTxt.property("Source Text").value;
+    tdFt.font = "CascadiaMono-Roman";
+    tdFt.fontSize = 18;
+    tdFt.fillColor = C.slateMuted;
+    tdFt.tracking = 110;
+    tdFt.justification = ParagraphJustification.CENTER_JUSTIFY;
+    ftTxt.property("Source Text").setValue(tdFt);
+    ftTxt.property("Position").setValue([W / 2, 1812]);
+    ftTxt.property("Opacity").setValue(80);
+
+    return comp;
+}

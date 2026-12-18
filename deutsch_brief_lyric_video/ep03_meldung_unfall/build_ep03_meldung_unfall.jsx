@@ -1,28 +1,28 @@
 /* ============================================================================
-   DEUTSCH B1/B2 — EP.03: MELDUNG EINES UNFALLS (SCHADENSMELDUNG · AKTE #01)
+   DEUTSCH B1/B2 — EP.03: MELDUNG EINES UNFALLS (v2: Cover + Topic Pill + Outro)
    Adobe After Effects 2024 ExtendScript (.jsx)
 
    Generates:
      - Project:  Ep03_Meldung_Unfall_Sync.aep
-     - Comp:     01_MASTER_Ep03_Unfall_9x16  (1080x1920, 30fps, 135.8s)
-     - Render:   renders/Ep03_Meldung_Unfall_9x16.mp4 (H.264 + 48kHz Audio)
+     - Comp:     01_MASTER_Ep03_Unfall_9x16  (1080x1920, 30fps, 145.3s)
+     - Render:   renders/Ep03_Meldung_Unfall_9x16.mp4
 
-   NEW DESIGN SYSTEM (Incident Report / Swiss Official Dossier Aesthetic):
-     - Deep Obsidian-Slate Studio Backdrop (#0E131B)
-     - Cool Swiss Alabaster Case-File Form Card (#F7F9FC) with scrolling
-       monospace protocol row numbers (01..35) & hairline form dividers
-     - High-Contrast Pinned Midnight-Navy Header (#0F172A) with Safety-Amber
-       accent stripe, structured incident metadata chips (DATUM / OBJEKT /
-       SCHADEN: 100 EUR), live HOLD-keyframed section badge, 104.0 BPM glowing
-       amber equalizer & slim progress bar
-     - Precision 0-deg architectural marker highlight sweep + animated vertical
-       protocol indicator pill synced to exact vocal timestamps
+   Upgrades included:
+     1. Opening full-bleed Cover Preview (cover_ep03_meldung_unfall.jpg, 0.00..0.85s)
+        for crisp mobile profile grid thumbnails on TikTok / Reels / Shorts
+     2. Prominent high-contrast Mobile Topic Banner ("THEMA · MELDUNG EINES UNFALLS")
+        pinned permanently at the very top of the frame
+     3. Unified Branded Outro End-Screen ("Du bist genial, vergiss das nie! /
+        Mit Deutsch ein Profi - abonnier!") with animated Like / Subscribe / Save
+        vector buttons synced to brand_outro_abonnier_48k.wav (133.30..145.30s)
    ============================================================================ */
 
 (function () {
     var ROOT_DIR   = "C:/Users/PC/antigravity/PREVENTIVO_LTD/deutsch_brief_lyric_video/ep03_meldung_unfall";
+    var SHARED_MOD = "C:/Users/PC/antigravity/PREVENTIVO_LTD/deutsch_brief_lyric_video/shared_outro/brand_outro_module.jsxinc";
     var AEP_PATH   = ROOT_DIR + "/Ep03_Meldung_Unfall_Sync.aep";
-    var AUDIO_PATH = ROOT_DIR + "/audio/ep03_meldung_unfall_48k.wav";
+    var AUDIO_PATH = ROOT_DIR + "/audio/ep03_master_with_outro_48k.wav";
+    var COVER_PATH = ROOT_DIR + "/assets/cover_ep03_meldung_unfall.jpg";
     var RENDER_DIR = ROOT_DIR + "/renders";
     var LOG_PATH   = ROOT_DIR + "/build_log.txt";
 
@@ -31,7 +31,7 @@
 
     var lfInit = new File(LOG_PATH);
     lfInit.open("w");
-    lfInit.writeln("=== EP03 MELDUNG EINES UNFALLS AE BUILD START ===");
+    lfInit.writeln("=== EP03 MELDUNG EINES UNFALLS (v2 + COVER + OUTRO) BUILD START ===");
     lfInit.close();
 
     function log(msg) {
@@ -40,6 +40,9 @@
         lf.writeln(msg);
         lf.close();
     }
+
+    // Load shared unified Brand Outro module
+    $.evalFile(new File(SHARED_MOD));
 
     function hexToRGB(hex) {
         hex = hex.replace("#", "");
@@ -54,9 +57,6 @@
         return (n < 10 ? "0" : "") + n;
     }
 
-    // ------------------------------------------------------------------------
-    // NEW THEME PALETTE: SWISS DIGITAL INCIDENT DOSSIER (SCHADENSMELDUNG)
-    // ------------------------------------------------------------------------
     var COL = {
         bgCenter:      hexToRGB("#1A2434"),
         bgEdge:        hexToRGB("#0B1018"),
@@ -77,7 +77,6 @@
         inkLight:      hexToRGB("#CBD5E1"),
         inkHeaderSub:  hexToRGB("#94A3B8"),
         white:         hexToRGB("#FFFFFF"),
-        // Section Accent & Luminous Highlight Swatches
         introAccent:   hexToRGB("#D97706"),
         introMark:     hexToRGB("#FEF08A"),
         v1Accent:      hexToRGB("#EA580C"),
@@ -90,23 +89,22 @@
         outroMark:     hexToRGB("#C7D2FE")
     };
 
+    var SONG_DUR    = 133.5;
+    var OUTRO_START = 133.3;
+    var TOTAL_DUR   = 145.3;
+
     var SECTIONS_META = {
         intro:  { label: "INTRO  \u00b7  ANREDE",                     accent: COL.introAccent, mark: COL.introMark, start: 0.00,  end: 4.90   },
         verse1: { label: "VERSE 1  \u00b7  UNFALLHERGANG",            accent: COL.v1Accent,    mark: COL.v1Mark,    start: 4.90,  end: 29.95  },
         verse2: { label: "VERSE 2  \u00b7  ENTSCHULDIGUNG",           accent: COL.v2Accent,    mark: COL.v2Mark,    start: 29.95, end: 66.80  },
         bridge: { label: "BRIDGE  \u00b7  100 EUR KOMPROMISS",        accent: COL.brAccent,    mark: COL.brMark,    start: 66.80, end: 91.50  },
-        outro:  { label: "OUTRO  \u00b7  R\u00dcCKMELDUNG & GRUSS",   accent: COL.outroAccent, mark: COL.outroMark, start: 91.50, end: 135.80 }
+        outro:  { label: "OUTRO  \u00b7  R\u00dcCKMELDUNG & GRUSS",   accent: COL.outroAccent, mark: COL.outroMark, start: 91.50, end: SONG_DUR }
     };
     var secOrder = ["intro", "verse1", "verse2", "bridge", "outro"];
 
-    // ------------------------------------------------------------------------
-    // EXACT SYNCHRONIZED LYRICS TIMELINE (Verified against 48kHz WAV, 104.0 BPM)
-    // All German umlauts, Eszett, and en-dashes encoded as Unicode escapes
-    // ------------------------------------------------------------------------
     var LYRICS = [
         // [Intro]
         { sec: "intro",  newSec: true,  t0: 0.95,   t1: 3.45,   txt: "Sehr geehrte Frau M\u00fcller," },
-
         // [Verse 1]
         { sec: "verse1", newSec: true,  t0: 5.10,   t1: 7.20,   txt: "als ich am Wochenende" },
         { sec: "verse1", newSec: false, t0: 7.20,   t1: 8.80,   txt: "bei Ihnen war," },
@@ -118,7 +116,6 @@
         { sec: "verse1", newSec: false, t0: 20.65,  t1: 23.35,  txt: "in Ihrer Wohnung passiert," },
         { sec: "verse1", newSec: false, t0: 23.90,  t1: 26.75,  txt: "aus Versehen stie\u00df ich an den Tisch \u2013" },
         { sec: "verse1", newSec: false, t0: 26.85,  t1: 29.55,  txt: "jetzt ist Ihr Handy ruiniert." },
-
         // [Verse 2]
         { sec: "verse2", newSec: true,  t0: 30.50,  t1: 32.85,  txt: "Ich bemerkte leider nicht," },
         { sec: "verse2", newSec: false, t0: 32.95,  t1: 35.65,  txt: "dass das Ger\u00e4t dort lag," },
@@ -131,13 +128,11 @@
         { sec: "verse2", newSec: false, t0: 57.95,  t1: 60.85,  txt: "f\u00fcr die Unannehmlichkeiten," },
         { sec: "verse2", newSec: false, t0: 61.10,  t1: 63.30,  txt: "ich m\u00f6chte Ihnen wirklich" },
         { sec: "verse2", newSec: false, t0: 63.35,  t1: 66.55,  txt: "keinen \u00c4rger mehr bereiten." },
-
         // [Bridge]
         { sec: "bridge", newSec: true,  t0: 67.15,  t1: 71.70,  txt: "Die Schadensh\u00f6he betr\u00e4gt 100 Euro \u2013" },
         { sec: "bridge", newSec: false, t0: 71.80,  t1: 74.60,  txt: "ich schlage daher vor:" },
         { sec: "bridge", newSec: false, t0: 79.60,  t1: 83.75,  txt: "Wir finden bestimmt einen Kompromiss," },
         { sec: "bridge", newSec: false, t0: 83.95,  t1: 87.30,  holdUntil: 89.30, txt: "ich zahle gern sofort!" },
-
         // [Outro]
         { sec: "outro",  newSec: true,  t0: 91.80,  t1: 95.30,  txt: "Bitte teilen Sie mir baldm\u00f6glichst mit," },
         { sec: "outro",  newSec: false, t0: 95.35,  t1: 97.60,  txt: "ob Sie mit meinem Vorschlag" },
@@ -155,11 +150,7 @@
     var W   = 1080;
     var H   = 1920;
     var FPS = 30;
-    var DUR = 135.8;
 
-    // ------------------------------------------------------------------------
-    // KEYFRAME & SHAPE HELPERS
-    // ------------------------------------------------------------------------
     function applyEase(prop, keyIndex, inInf, outInf) {
         var eIn  = new KeyframeEase(0, Math.max(0.1, Math.min(100, inInf)));
         var eOut = new KeyframeEase(0, Math.max(0.1, Math.min(100, outInf)));
@@ -190,24 +181,6 @@
         return lyr;
     }
 
-    function addCircleShape(comp, name, diam, fillColor, strokeColor, strokeWidth) {
-        var lyr = comp.layers.addShape();
-        lyr.name = name;
-        var grp = lyr.property("Contents").addProperty("ADBE Vector Group");
-        var ell = grp.property("Contents").addProperty("ADBE Vector Shape - Ellipse");
-        ell.property("Size").setValue([diam, diam]);
-        if (fillColor) {
-            var fill = grp.property("Contents").addProperty("ADBE Vector Graphic - Fill");
-            fill.property("Color").setValue(fillColor);
-        }
-        if (strokeColor && strokeWidth > 0) {
-            var stroke = grp.property("Contents").addProperty("ADBE Vector Graphic - Stroke");
-            stroke.property("Color").setValue(strokeColor);
-            stroke.property("Stroke Width").setValue(strokeWidth);
-        }
-        return lyr;
-    }
-
     function setTrackMatteCompat(layer, matteLayer, matteType) {
         if (typeof layer.setTrackMatte === "function") {
             layer.setTrackMatte(matteLayer, matteType);
@@ -218,11 +191,8 @@
         matteLayer.enabled = false;
     }
 
-    // ------------------------------------------------------------------------
-    // BUILD MASTER COMPOSITION
-    // ------------------------------------------------------------------------
     try {
-        log("Initializing fresh AE 2024 project for Ep.03 (Swiss Incident Dossier)...");
+        log("Initializing Ep.03 v2 project...");
         if (app.project && app.project.numItems > 0) {
             app.project.close(CloseOptions.DO_NOT_SAVE_CHANGES);
             app.newProject();
@@ -234,46 +204,52 @@
         var fMaster  = app.project.items.addFolder("01_Master");
         var fPrecomp = app.project.items.addFolder("02_Precomps");
         var fAudio   = app.project.items.addFolder("03_Audio");
+        var fAssets  = app.project.items.addFolder("04_Assets");
 
         var audioItem = null;
         var audioFile = new File(AUDIO_PATH);
         if (audioFile.exists) {
             audioItem = app.project.importFile(new ImportOptions(audioFile));
             audioItem.parentFolder = fAudio;
-            log("Imported 48kHz WAV audio: " + AUDIO_PATH);
-        } else {
-            log("WARNING: Audio WAV missing at " + AUDIO_PATH);
         }
 
+        var coverItem = null;
+        var coverFile = new File(COVER_PATH);
+        if (coverFile.exists) {
+            coverItem = app.project.importFile(new ImportOptions(coverFile));
+            coverItem.parentFolder = fAssets;
+            log("Imported cover image: " + COVER_PATH);
+        }
+
+        // Build unified Brand Outro Precomp (12.0s)
+        var outroComp = buildBrandOutroComp(fPrecomp, W, H, FPS);
+        log("Built shared Brand Outro precomp.");
+
         // --------------------------------------------------------------------
-        // PRECOMP 1: SCROLLING PROTOCOL SHEET (Rows + Line Numbers + Rules)
+        // PRECOMP 1: SCROLLING PROTOCOL SHEET
         // --------------------------------------------------------------------
-        var lyricsComp = app.project.items.addComp("PRE_Scrolling_Protocol_Sheet", W, H, 1.0, DUR, FPS);
+        var lyricsComp = app.project.items.addComp("PRE_Scrolling_Protocol_Sheet", W, H, 1.0, SONG_DUR, FPS);
         lyricsComp.parentFolder = fPrecomp;
 
         var scrollRig = lyricsComp.layers.addNull();
         scrollRig.name = "SCROLL_RIG";
         scrollRig.property("Position").setValue([0, 0]);
 
-        var TEXT_X   = 156;  // Cleanly right of vertical protocol divider (x=128)
-        var ROW_STEP = 76;   // Precision form line pitch
-        var SEC_GAP  = 54;   // Breathing gap before new section header
-        var START_Y  = 472;  // Cleanly below dark navy dossier header (y=394)
-        var FOCUS_Y  = 895;  // Golden mobile reading focus zone
+        var TEXT_X   = 156;
+        var ROW_STEP = 76;
+        var SEC_GAP  = 54;
+        var START_Y  = 496; // Cleanly below enlarged mobile Topic Banner header (y=418)
+        var FOCUS_Y  = 910;
 
         var cursorY = START_Y;
         var rowYList = [];
         var secCounter = 0;
 
-        // Single fast vector shape layer holding all subtle horizontal protocol row dividers
         var divLyr = lyricsComp.layers.addShape();
         divLyr.name = "PROTO_Horizontal_Dividers";
         divLyr.property("Position").setValue([0, 0]);
         var divGrp = divLyr.property("Contents").addProperty("ADBE Vector Group");
-        divGrp.name = "AllDividers";
         divLyr.parent = scrollRig;
-
-        log("Building " + LYRICS.length + " synchronized protocol rows + highlighters...");
 
         for (var i = 0; i < LYRICS.length; i++) {
             var item = LYRICS[i];
@@ -302,7 +278,6 @@
                 secPill.property("Position").setValue([TEXT_X + pillW / 2 - 10, secY - 7]);
                 secPill.parent = scrollRig;
 
-                // Subtle technical section index mark in left column ("§1", "§2", etc.)
                 secCounter++;
                 var secMarkTxt = lyricsComp.layers.addText("\u00a7" + secCounter);
                 secMarkTxt.name = "SEC_PAR_" + item.sec;
@@ -325,15 +300,12 @@
             var rowY = cursorY;
             rowYList.push(rowY);
 
-            // Add subtle horizontal form rule beneath this row into shared divider layer
             var dPath = divGrp.property("Contents").addProperty("ADBE Vector Shape - Group");
             var dShp = new Shape();
             dShp.vertices = [[148, rowY + 23], [998, rowY + 23]];
             dShp.closed = false;
             dPath.property("Path").setValue(dShp);
 
-            // Left-column monospace Protocol Line Number (01 .. 37)
-            // Keep all 37 protocol rows active across full duration so upcoming rows never appear blank!
             var numLyr = lyricsComp.layers.addText(pad2(i + 1));
             numLyr.name = "NUM_" + pad2(i + 1);
             var tdNum = numLyr.property("Source Text").value;
@@ -348,14 +320,13 @@
 
             var numOp = numLyr.property("Opacity");
             var preT  = Math.max(0.01, item.t0 - 0.14);
-            var postT = Math.min(DUR - 0.05, activeEnd + 0.30);
+            var postT = Math.min(SONG_DUR - 0.05, activeEnd + 0.30);
             numOp.setValueAtTime(0, 38);
             numOp.setValueAtTime(preT, 38);
             numOp.setValueAtTime(item.t0, 100);
             numOp.setValueAtTime(activeEnd, 100);
             numOp.setValueAtTime(postT, 55);
 
-            // Main Lyric Text Layer (36px SegoeUI-Bold — razor sharp & TikTok-safe right margin!)
             var txtLyr = lyricsComp.layers.addText(item.txt);
             txtLyr.name = "LYR_" + pad2(i + 1) + "_" + item.sec;
             var td = txtLyr.property("Source Text").value;
@@ -374,7 +345,6 @@
             txtLyr.property("Position").setValue([TEXT_X, rowY - 13]);
             txtLyr.parent = scrollRig;
 
-            // Text Opacity: 32% upcoming -> 100% active -> 58% completed protocol line
             var opProp = txtLyr.property("Opacity");
             opProp.setValueAtTime(0, 32);
             opProp.setValueAtTime(preT, 32);
@@ -382,7 +352,6 @@
             opProp.setValueAtTime(activeEnd, 100);
             opProp.setValueAtTime(postT, 58);
 
-            // Subtle precision scale emphasis when active (100% -> 103% -> 100%)
             var scProp = txtLyr.property("Scale");
             var midT = item.t0 + Math.min(0.28, (item.t1 - item.t0) * 0.35);
             scProp.setValueAtTime(preT, [100, 100]);
@@ -392,7 +361,6 @@
             applyEase(scProp, 2, 70, 70);
             applyEase(scProp, 3, 70, 60);
 
-            // Precision 0-degree Architectural Marker Highlight Sweep behind Text
             var hlLyr = addRectShape(lyricsComp, "HL_" + pad2(i + 1), hlW, hlH, 8, meta.mark, null, 0);
             hlLyr.property("Anchor Point").setValue([-hlW / 2.0, 0]);
             hlLyr.property("Position").setValue([TEXT_X - 13, rowY - 11]);
@@ -406,23 +374,20 @@
             applyEase(hlSc, 1, 15, 25);
             applyEase(hlSc, 2, 25, 15);
 
-            // Active luminous highlight (94%) -> soft verified dossier tint (26%)
             var hlOp = hlLyr.property("Opacity");
             hlOp.setValueAtTime(Math.max(0, item.t0 - 0.08), 0);
             hlOp.setValueAtTime(item.t0, 94);
             hlOp.setValueAtTime(activeEnd, 94);
-            hlOp.setValueAtTime(Math.min(DUR - 0.05, activeEnd + 0.42), 26);
+            hlOp.setValueAtTime(Math.min(SONG_DUR - 0.05, activeEnd + 0.42), 26);
 
             cursorY += ROW_STEP;
         }
 
-        // Apply crisp stroke once to the shared horizontal dividers group and send to bottom
         var divStr = divGrp.property("Contents").addProperty("ADBE Vector Graphic - Stroke");
         divStr.property("Color").setValue(COL.rowRule);
         divStr.property("Stroke Width").setValue(1.4);
         divLyr.moveToEnd();
 
-        // Smooth HOLD + GLIDE automatic scroll keyframes on SCROLL_RIG
         var scrollPos = scrollRig.property("Position");
         var maxScroll = Math.max(0, cursorY - 1440);
         scrollPos.setValueAtTime(0, [0, 0]);
@@ -447,10 +412,9 @@
                 lastScrollArrive = arriveTime;
             }
         }
-        var endKey = scrollPos.addKey(DUR);
+        var endKey = scrollPos.addKey(SONG_DUR);
         scrollPos.setValueAtKey(endKey, [0, -lastScrollY]);
 
-        // Modern Vertical Protocol Rail Indicator Pill (rides cleanly along x = 128!)
         var railPill = addRectShape(lyricsComp, "PROTO_Active_Rail_Pill", 7, 46, 4, COL.introAccent, null, 0);
         railPill.parent = scrollRig;
         railPill.moveToBeginning();
@@ -468,12 +432,10 @@
         railOp.setValueAtTime(0, 0);
         railOp.setValueAtTime(0.65, 0);
         railOp.setValueAtTime(0.95, 100);
-        // Gentle dim during instrumental/vocal-lift bridge pause (74.8..79.2s)
         railOp.setValueAtTime(74.70, 100);
         railOp.setValueAtTime(75.30, 35);
         railOp.setValueAtTime(79.10, 35);
         railOp.setValueAtTime(79.55, 100);
-        // Fade cleanly after signature ends
         railOp.setValueAtTime(128.10, 100);
         railOp.setValueAtTime(129.30, 0);
 
@@ -499,18 +461,17 @@
                 lastRailArrive = ptArrive;
             }
         }
-        // Crisp beat-reactive vertical stretch on rail pill (104.0 BPM, t0=0.087s)
         railPill.property("Scale").expression =
             "var beat = (time - 0.087) * (104.0 / 60); var p = Math.pow(Math.max(0, Math.cos(beat * Math.PI)), 6); [100 + p * 18, 100 + p * 10];";
 
         // --------------------------------------------------------------------
-        // MASTER COMP: 01_MASTER_Ep03_Unfall_9x16 (1080x1920, 30fps)
+        // MASTER COMP: 01_MASTER_Ep03_Unfall_9x16 (145.3s with Cover + Brand Outro)
         // --------------------------------------------------------------------
-        var master = app.project.items.addComp("01_MASTER_Ep03_Unfall_9x16", W, H, 1.0, DUR, FPS);
+        var master = app.project.items.addComp("01_MASTER_Ep03_Unfall_9x16", W, H, 1.0, TOTAL_DUR, FPS);
         master.parentFolder = fMaster;
 
-        // 1. Deep Obsidian-Navy Studio Backdrop with Radial Depth
-        var bgSolid = master.layers.addSolid(COL.bgEdge, "BG_Studio_Obsidian", W, H, 1.0, DUR);
+        // 1. Studio Backdrop
+        var bgSolid = master.layers.addSolid(COL.bgEdge, "BG_Studio_Obsidian", W, H, 1.0, SONG_DUR);
         var bgRamp = bgSolid.property("Effects").addProperty("ADBE Ramp");
         bgRamp.property("Ramp Shape").setValue(2);
         bgRamp.property("Start of Ramp").setValue([W * 0.5, H * 0.35]);
@@ -518,36 +479,39 @@
         bgRamp.property("Start Color").setValue([COL.bgCenter[0], COL.bgCenter[1], COL.bgCenter[2], 1]);
         bgRamp.property("End Color").setValue([COL.bgEdge[0], COL.bgEdge[1], COL.bgEdge[2], 1]);
 
-        // 2. Main Swiss Incident Dossier Card (1004x1844, Cool Crisp Alabaster)
+        // 2. Main Swiss Incident Dossier Card
         var cardBase = addRectShape(master, "DOSSIER_Card_Base", 1004, 1844, 32, COL.cardPaper, COL.cardBorder, 2);
         cardBase.property("Position").setValue([W / 2, H / 2]);
+        cardBase.outPoint = SONG_DUR;
         var cardDs = cardBase.property("Effects").addProperty("ADBE Drop Shadow");
         cardDs.property("Opacity").setValue(115);
         cardDs.property("Direction").setValue(180);
         cardDs.property("Distance").setValue(16);
         cardDs.property("Softness").setValue(46);
 
-        // 3. Left Protocol Margin Column Strip (x = 39..128) + Crisp Hairline Rule (x = 128)
-        var colStrip = addRectShape(master, "DOSSIER_Left_Column_BG", 89, 1418, 0, COL.colStrip, null, 0);
-        colStrip.property("Position").setValue([39 + 89 / 2, 392 + 1418 / 2]);
+        // 3. Left Column + Hairlines
+        var colStrip = addRectShape(master, "DOSSIER_Left_Column_BG", 89, 1392, 0, COL.colStrip, null, 0);
+        colStrip.property("Position").setValue([39 + 89 / 2, 418 + 1392 / 2]);
+        colStrip.outPoint = SONG_DUR;
 
         var colRuleLyr = master.layers.addShape();
         colRuleLyr.name = "DOSSIER_Vertical_Rule";
         colRuleLyr.property("Position").setValue([0, 0]);
+        colRuleLyr.outPoint = SONG_DUR;
         var crGrp = colRuleLyr.property("Contents").addProperty("ADBE Vector Group");
         var crPath = crGrp.property("Contents").addProperty("ADBE Vector Shape - Group");
         var crShp = new Shape();
-        crShp.vertices = [[128, 392], [128, 1810]];
+        crShp.vertices = [[128, 418], [128, 1810]];
         crShp.closed = false;
         crPath.property("Path").setValue(crShp);
         var crStr = crGrp.property("Contents").addProperty("ADBE Vector Graphic - Stroke");
         crStr.property("Color").setValue(COL.colRule);
         crStr.property("Stroke Width").setValue(1.8);
 
-        // Clean Footer Hairline Divider (y = 1810)
         var footRuleLyr = master.layers.addShape();
         footRuleLyr.name = "DOSSIER_Footer_Rule";
         footRuleLyr.property("Position").setValue([0, 0]);
+        footRuleLyr.outPoint = SONG_DUR;
         var frGrp = footRuleLyr.property("Contents").addProperty("ADBE Vector Group");
         var frPath = frGrp.property("Contents").addProperty("ADBE Vector Shape - Group");
         var frShp = new Shape();
@@ -558,79 +522,77 @@
         frStr.property("Color").setValue(COL.colRule);
         frStr.property("Stroke Width").setValue(1.5);
 
-        // 4. Scrolling Protocol Precomp + Soft-Feathered Alpha Viewport Mask
+        // 4. Scrolling Protocol Precomp + Feathered Alpha Viewport Mask
         var lyricsPreLayer = master.layers.add(lyricsComp);
         lyricsPreLayer.name = "PROTOCOL_Scrolling_Content";
 
-        var viewMask = master.layers.addSolid(COL.white, "MATTE_Protocol_Viewport", W, H, 1.0, DUR);
+        var viewMask = master.layers.addSolid(COL.white, "MATTE_Protocol_Viewport", W, H, 1.0, SONG_DUR);
         var vmAtom = viewMask.property("Masks").addProperty("ADBE Mask Atom");
         var vmShp = new Shape();
-        vmShp.vertices = [[40, 412], [1040, 412], [1040, 1756], [40, 1756]];
+        vmShp.vertices = [[40, 436], [1040, 436], [1040, 1756], [40, 1756]];
         vmShp.closed = true;
         vmAtom.property("Mask Path").setValue(vmShp);
         vmAtom.property("Mask Feather").setValue([0, 56]);
         setTrackMatteCompat(lyricsPreLayer, viewMask, TrackMatteType.ALPHA);
 
-        // 5. Dramatic Pinned Dark-Navy Dossier Header Card (y = 38..394)
-        var headBg = addRectShape(master, "HEADER_Dark_Panel", 1004, 356, 32, COL.headerBg, COL.headerBorder, 1.5);
-        headBg.property("Position").setValue([W / 2, 216]);
+        // 5. Pinned Dark-Navy Header with Prominent Mobile Topic Banner Pill (y = 38..418)
+        var headBg = addRectShape(master, "HEADER_Dark_Panel", 1004, 380, 32, COL.headerBg, COL.headerBorder, 1.5);
+        headBg.property("Position").setValue([W / 2, 228]);
+        headBg.outPoint = SONG_DUR;
         var hDs = headBg.property("Effects").addProperty("ADBE Drop Shadow");
         hDs.property("Opacity").setValue(58);
         hDs.property("Direction").setValue(180);
         hDs.property("Distance").setValue(14);
         hDs.property("Softness").setValue(32);
 
-        // Sleek Safety-Amber Top Incident Accent Bar (y = 66)
-        var hazBar = addRectShape(master, "HEADER_Safety_Amber_Bar", 916, 6, 3, COL.amberSignal, null, 0);
-        hazBar.property("Position").setValue([W / 2, 66]);
+        // HIGH-CONTRAST MOBILE TOPIC BANNER PILL (Instantly visible on tiny phone screens!)
+        var topicBannerBg = addRectShape(master, "HEADER_Topic_Banner_BG", 672, 48, 12, COL.amberSignal, null, 0);
+        topicBannerBg.property("Position").setValue([80 + 672 / 2, 92]);
+        topicBannerBg.outPoint = SONG_DUR;
 
-        // Pulsing Signal Amber Incident Dot (left of kicker)
-        var dotLyr = addCircleShape(master, "HEADER_Signal_Dot", 13, COL.amberSignal, null, 0);
-        dotLyr.property("Position").setValue([88, 105]);
-        dotLyr.property("Opacity").expression =
-            "var b = (time - 0.087) * (104.0 / 60); 58 + 42 * Math.pow(Math.max(0, Math.cos(b * Math.PI)), 4);";
+        var topicBannerTxt = master.layers.addText("THEMA  \u00b7  MELDUNG EINES UNFALLS");
+        topicBannerTxt.name = "HEADER_Topic_Banner_TXT";
+        var tdTB = topicBannerTxt.property("Source Text").value;
+        tdTB.font = "SegoeUIBlack";
+        tdTB.fontSize = 24;
+        tdTB.fillColor = COL.inkDark;
+        tdTB.tracking = 35;
+        tdTB.justification = ParagraphJustification.CENTER_JUSTIFY;
+        topicBannerTxt.property("Source Text").setValue(tdTB);
+        topicBannerTxt.property("Position").setValue([80 + 672 / 2, 101]);
+        topicBannerTxt.outPoint = SONG_DUR;
 
-        // Case File Kicker Label
-        var kickerTxt = master.layers.addText("AKTE #01  \u00b7  SCHADENSMELDUNG (B1/B2)");
-        kickerTxt.name = "HEADER_Kicker";
-        var tdK = kickerTxt.property("Source Text").value;
-        tdK.font = "CascadiaMono-Roman";
-        tdK.fontSize = 19;
-        tdK.fillColor = COL.inkHeaderSub;
-        tdK.tracking = 75;
-        tdK.justification = ParagraphJustification.LEFT_JUSTIFY;
-        kickerTxt.property("Source Text").setValue(tdK);
-        kickerTxt.property("Position").setValue([108, 112]);
-
-        // Live MM:SS / 02:15 Timecode
-        var timeTxt = master.layers.addText("00:00 / 02:15");
+        // Live MM:SS / 02:13 Timecode right of Topic Banner
+        var timeTxt = master.layers.addText("00:00 / 02:13");
         timeTxt.name = "HEADER_Live_Time";
         var tdTime = timeTxt.property("Source Text").value;
         tdTime.font = "CascadiaMono-Roman";
-        tdTime.fontSize = 19;
+        tdTime.fontSize = 20;
         tdTime.fillColor = COL.inkLight;
-        tdTime.tracking = 40;
+        tdTime.tracking = 35;
         tdTime.justification = ParagraphJustification.RIGHT_JUSTIFY;
         timeTxt.property("Source Text").setValue(tdTime);
-        timeTxt.property("Position").setValue([996, 112]);
+        timeTxt.property("Position").setValue([996, 100]);
+        timeTxt.outPoint = SONG_DUR;
         timeTxt.property("Source Text").expression =
-            "var t = Math.min(135, Math.floor(time)); " +
+            "var t = Math.min(133, Math.floor(time)); " +
             "var m = Math.floor(t / 60); var s = t % 60; " +
-            "(m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s + ' / 02:15';";
+            "(m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s + ' / 02:13';";
 
         // Bold White Main Episode Title
         var titleTxt = master.layers.addText("Meldung eines Unfalls");
         titleTxt.name = "HEADER_Title";
         var tdTitle = titleTxt.property("Source Text").value;
         tdTitle.font = "SegoeUIBlack";
-        tdTitle.fontSize = 50;
+        tdTitle.fontSize = 52;
         tdTitle.fillColor = COL.white;
         tdTitle.tracking = -12;
         tdTitle.justification = ParagraphJustification.LEFT_JUSTIFY;
         titleTxt.property("Source Text").setValue(tdTitle);
-        titleTxt.property("Position").setValue([80, 178]);
+        titleTxt.property("Position").setValue([80, 192]);
+        titleTxt.outPoint = SONG_DUR;
 
-        // Structured Incident Case Metadata Chips (Row at y = 224)
+        // Structured Incident Case Metadata Chips
         var chips = [
             { name: "CHIP_Datum",   x: 80,  w: 248, txt: "DATUM: SAMSTAG",   bg: COL.chipBg,      bd: COL.chipBorder, tc: COL.inkLight    },
             { name: "CHIP_Objekt",  x: 342, w: 236, txt: "OBJEKT: HANDY",    bg: COL.chipBg,      bd: COL.chipBorder, tc: COL.inkLight    },
@@ -639,7 +601,8 @@
         for (var cIdx = 0; cIdx < chips.length; cIdx++) {
             var ch = chips[cIdx];
             var chBg = addRectShape(master, ch.name + "_BG", ch.w, 34, 8, ch.bg, ch.bd, 1.3);
-            chBg.property("Position").setValue([ch.x + ch.w / 2, 224]);
+            chBg.property("Position").setValue([ch.x + ch.w / 2, 242]);
+            chBg.outPoint = SONG_DUR;
             var chTxt = master.layers.addText(ch.txt);
             chTxt.name = ch.name + "_TXT";
             var tdCh = chTxt.property("Source Text").value;
@@ -649,12 +612,14 @@
             tdCh.tracking = 55;
             tdCh.justification = ParagraphJustification.CENTER_JUSTIFY;
             chTxt.property("Source Text").setValue(tdCh);
-            chTxt.property("Position").setValue([ch.x + ch.w / 2, 230]);
+            chTxt.property("Position").setValue([ch.x + ch.w / 2, 248]);
+            chTxt.outPoint = SONG_DUR;
         }
 
-        // Dynamic Section Status Pill (Row at y = 296 — snaps crisply with HOLD keys!)
+        // Dynamic Section Status Pill
         var dynPillBg = addRectShape(master, "HEADER_Section_Pill_BG", 488, 44, 10, COL.introAccent, null, 0);
-        dynPillBg.property("Position").setValue([80 + 488 / 2, 296]);
+        dynPillBg.property("Position").setValue([80 + 488 / 2, 316]);
+        dynPillBg.outPoint = SONG_DUR;
         var pillColorProp = dynPillBg.property("Contents").property(1).property("Contents").property("ADBE Vector Graphic - Fill").property("Color");
 
         var dynPillTxt = master.layers.addText("INTRO  \u00b7  ANREDE");
@@ -666,7 +631,8 @@
         tdDyn.tracking = 65;
         tdDyn.justification = ParagraphJustification.CENTER_JUSTIFY;
         dynPillTxt.property("Source Text").setValue(tdDyn);
-        dynPillTxt.property("Position").setValue([80 + 488 / 2, 303]);
+        dynPillTxt.property("Position").setValue([80 + 488 / 2, 323]);
+        dynPillTxt.outPoint = SONG_DUR;
 
         var dynSrcProp = dynPillTxt.property("Source Text");
         for (var mIdx = 0; mIdx < secOrder.length; mIdx++) {
@@ -679,34 +645,37 @@
             dynSrcProp.setValueAtTime(sm.start, tdStep);
         }
 
-        // Live 104.0 BPM Glowing Signal-Amber Equalizer (10 bars on right of dark header!)
+        // Live 104.0 BPM Glowing Signal-Amber Equalizer
         var eqBaseX = 830;
-        var eqBaseY = 314;
+        var eqBaseY = 334;
         for (var b = 0; b < 10; b++) {
             var bar = addRectShape(master, "EQ_Bar_" + (b + 1), 9, 36, 4, COL.amberSignal, null, 0);
             bar.property("Anchor Point").setValue([0, 18]);
             bar.property("Position").setValue([eqBaseX + b * 17, eqBaseY]);
+            bar.outPoint = SONG_DUR;
             var phaseOff = (b * 0.65).toFixed(2);
             var freqMul  = (b % 2 === 0 ? 1.0 : 2.0).toFixed(1);
             bar.property("Scale").expression =
-                "var active = (time > 0.1 && time < 133.5) ? 1 : 0.15; " +
+                "var active = (time > 0.1 && time < 132.5) ? 1 : 0.15; " +
                 "var beat = (time - 0.087) * (104.0 / 60) * " + freqMul + "; " +
                 "var v = 24 + active * (38 * Math.abs(Math.sin(beat * Math.PI + " + phaseOff + ")) + 38 * Math.pow(Math.max(0, Math.cos((time - 0.087) * (104.0 / 60) * Math.PI)), 4)); " +
                 "[100, Math.min(100, v)];";
         }
 
-        // Slim Signal-Amber Playback Progress Bar at Bottom of Dark Header (y = 358)
+        // Slim Playback Progress Bar
         var progTrack = addRectShape(master, "PROGRESS_Track", 916, 6, 3, COL.chipBg, null, 0);
-        progTrack.property("Position").setValue([W / 2, 358]);
+        progTrack.property("Position").setValue([W / 2, 380]);
+        progTrack.outPoint = SONG_DUR;
 
         var progFill = addRectShape(master, "PROGRESS_Fill", 916, 6, 3, COL.amberSignal, null, 0);
         progFill.property("Anchor Point").setValue([-458, 0]);
-        progFill.property("Position").setValue([82, 358]);
+        progFill.property("Position").setValue([82, 380]);
+        progFill.outPoint = SONG_DUR;
         progFill.property("Scale").setValueAtTime(0, [0, 100]);
-        progFill.property("Scale").setValueAtTime(DUR, [100, 100]);
+        progFill.property("Scale").setValueAtTime(SONG_DUR, [100, 100]);
 
-        // 6. Clean Swiss Dossier Footer Strip (y = 1852)
-        var footTxt = master.layers.addText("DEUTSCH B1 / B2  \u00b7  SCHADENSMELDUNG  \u00b7  FORMELLE REDEWENDUNGEN");
+        // 6. Clean Footer Strip
+        var footTxt = master.layers.addText("DEUTSCH B1 / B2  \u00b7  MELDUNG EINES UNFALLS  \u00b7  AKTE #01");
         footTxt.name = "FOOTER_Tag";
         var tdFoot = footTxt.property("Source Text").value;
         tdFoot.font = "CascadiaMono-Roman";
@@ -717,28 +686,53 @@
         footTxt.property("Source Text").setValue(tdFoot);
         footTxt.property("Position").setValue([W / 2, 1852]);
         footTxt.property("Opacity").setValue(78);
+        footTxt.outPoint = SONG_DUR;
 
-        // 7. Synchronized Original 48kHz WAV Audio Track
+        // 7. OPENING FULL-BLEED COVER THUMBNAIL (0.00..0.85s — guarantees crisp mobile grid cover!)
+        if (coverItem) {
+            var covLyr = master.layers.add(coverItem);
+            covLyr.name = "INTRO_Cover_Thumbnail";
+            var scFit = Math.max(W / coverItem.width, H / coverItem.height) * 100.0;
+            var covSc = covLyr.property("Scale");
+            covSc.setValueAtTime(0, [scFit, scFit]);
+            covSc.setValueAtTime(0.60, [scFit * 1.03, scFit * 1.03]);
+            var covPos = covLyr.property("Position");
+            covPos.setValueAtTime(0, [W / 2, H / 2]);
+            covPos.setValueAtTime(0.55, [W / 2, H / 2]);
+            covPos.setValueAtTime(0.85, [W / 2, -H / 2 - 40]);
+            applyEase(covPos, 2, 30, 85);
+            applyEase(covPos, 3, 85, 25);
+            covLyr.outPoint = 0.88;
+        }
+
+        // 8. UNIFIED BRAND OUTRO END-SCREEN (slides smoothly up at 133.00..133.42s, plays through 145.3s!)
+        var outroLyr = master.layers.add(outroComp);
+        outroLyr.name = "OUTRO_Brand_EndScreen";
+        outroLyr.startTime = OUTRO_START;
+        outroLyr.inPoint   = OUTRO_START - 0.35; // allow slide-up transition right as song fades
+        // Actually start precomp at OUTRO_START so audio sync is 0.000ms exact, slide-up across 133.30..133.68s!
+        outroLyr.inPoint   = OUTRO_START;
+        var outPos = outroLyr.property("Position");
+        outPos.setValueAtTime(OUTRO_START, [W / 2, H * 1.5]);
+        outPos.setValueAtTime(OUTRO_START + 0.36, [W / 2, H / 2]);
+        applyEase(outPos, 1, 20, 85);
+        applyEase(outPos, 2, 85, 20);
+
+        // 9. Master Combined 48kHz WAV Audio Track
         if (audioItem) {
             var audLyr = master.layers.add(audioItem);
-            audLyr.name = "AUDIO_Ep03_Unfall_Master";
+            audLyr.name = "AUDIO_Ep03_Master_With_Outro";
             audLyr.startTime = 0;
         }
 
-        // Configure Render Queue
         var outFile = new File(RENDER_DIR + "/Ep03_Meldung_Unfall_9x16.mp4");
         var rqi = app.project.renderQueue.items.add(master);
         rqi.applyTemplate("Best Settings");
         var om = rqi.outputModule(1);
         om.applyTemplate("H.264 - Match Render Settings - 15 Mbps");
-        try {
-            om.setSettings({ "Output Audio": "On" });
-        } catch (aeAudioErr) {
-            log("Note: Output Audio fallback: " + aeAudioErr.toString());
-        }
+        try { om.setSettings({ "Output Audio": "On" }); } catch (e) {}
         om.file = outFile;
 
-        // Save Editable .aep Project File
         var aepFile = new File(AEP_PATH);
         app.project.save(aepFile);
         log("Saved AEP project: " + AEP_PATH);
